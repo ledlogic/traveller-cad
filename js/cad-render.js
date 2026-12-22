@@ -98,6 +98,7 @@ function renderCanvas(){
     ctx.restore();
     el.worldStatus.textContent = 'world undefined';
     el.scaleStatus.textContent = '';
+    drawHoverGuides();
     return;
   }
 
@@ -311,6 +312,68 @@ function renderCanvas(){
 
   el.worldStatus.innerHTML = `world <span>${fmt(x1)}, ${fmt(y1)}</span> to <span>${fmt(x2)}, ${fmt(y2)}</span> &nbsp;·&nbsp; units <span>${currentDoc.units || '—'}</span> &nbsp;·&nbsp; grid <span>${currentDoc.gridSize}</span>`;
   el.scaleStatus.textContent = `zoom ${Math.round(zoomLevel * 100)}% · 1 unit ≈ ${scale.toFixed(1)} px`;
+  drawHoverGuides();
+}
+
+/* Hover guides: a thin light-orange horizontal and vertical line through the pointer,
+   plus a stronger orange tick (half the length of the ruler ticks) and a "-12m" / "+15m"
+   label on the top and left rulers. Drawn on its own overlay canvas so moving the mouse
+   never redraws the drawing, and never part of the PNG export. */
+function drawHoverGuides(){
+  const c = el.hoverCanvas;
+  if (!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = el.canvasHost.clientWidth, h = el.canvasHost.clientHeight;
+  const pw = Math.max(1, Math.floor(w * dpr)), ph = Math.max(1, Math.floor(h * dpr));
+  if (c.width !== pw || c.height !== ph){ c.width = pw; c.height = ph; }
+  const g = c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  if (!viewport || !currentDoc || hoverSx === null || hoverSy === null) return;
+
+  const { x1, y1, x2, y2, scale, offsetX, offsetY } = viewport;
+  const drawW = (x2 - x1) * scale, drawH = (y2 - y1) * scale;
+  const sx = hoverSx, sy = hoverSy;
+
+  g.save();
+  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(255,170,90,0.5)';
+  g.beginPath();
+  g.moveTo(Math.round(sx) + 0.5, 0); g.lineTo(Math.round(sx) + 0.5, h);
+  g.moveTo(0, Math.round(sy) + 0.5); g.lineTo(w, Math.round(sy) + 0.5);
+  g.stroke();
+
+  const wx = x1 + (sx - offsetX) / scale;
+  const wy = y2 - (sy - offsetY) / scale;
+  const inX = sx >= offsetX && sx <= offsetX + drawW;
+  const inY = sy >= offsetY && sy <= offsetY + drawH;
+  const lab = v => {
+    const n = Math.round(showInches ? v / 1.5 : v);
+    return (n > 0 ? '+' : '') + n + (showInches ? '"' : 'm');
+  };
+  g.font = 'bold 9px ' + getComputedStyle(document.body).fontFamily;
+  g.textBaseline = 'middle';
+  g.strokeStyle = 'rgba(232,115,26,0.95)';
+  g.fillStyle = '#f0903c';
+  g.lineWidth = 1.5;
+
+  if (inX){
+    g.beginPath(); g.moveTo(sx, offsetY - 3); g.lineTo(sx, offsetY); g.stroke();
+    const t = lab(wx), tw = g.measureText(t).width;
+    g.save(); g.fillStyle = '#151c20';
+    g.fillRect(sx - tw/2 - 3, offsetY - 16, tw + 6, 12); g.restore();
+    g.textAlign = 'center';
+    g.fillText(t, sx, offsetY - 10);
+  }
+  if (inY){
+    g.beginPath(); g.moveTo(offsetX - 3, sy); g.lineTo(offsetX, sy); g.stroke();
+    const t = lab(wy), tw = g.measureText(t).width;
+    g.save(); g.fillStyle = '#151c20';
+    g.fillRect(offsetX - 10 - tw - 3, sy - 6, tw + 6, 12); g.restore();
+    g.textAlign = 'right';
+    g.fillText(t, offsetX - 10, sy);
+  }
+  g.restore();
 }
 
 function drawRulers(toScreen, x1, y1, x2, y2, scale, offsetX, offsetY, drawW, drawH, gridSize){

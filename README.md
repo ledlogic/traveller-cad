@@ -3,7 +3,7 @@
 **A browser-based, text-command CAD tool for designing starship and submarine deck plans in the style of Traveller Starship Geomorphs 2.0.**
 
 - **Started:** 2026-07-23
-- **Current version:** v1.56
+- **Current version:** v1.57
 - **License:** Anthropic / CC BY-NC 4.0 (geomorph symbols derived from Pearce Design Studio, LLC)
 
 ---
@@ -144,6 +144,7 @@ See the "Component Gallery" drawing in the selector for all of them laid out wit
 | Click (component) | Select component — teal dashed ring |
 | **Shift** + click (component) | Add/remove from selection |
 | Click drag (selected component) | Move all selected; coordinates written to script on release |
+| Move the mouse over the drawing | Thin light-orange horizontal and vertical guide lines follow the pointer. Where they meet the top and left rulers a darker orange tick (half the length of the ruler ticks) and a `-12m` or `+15m` label show the pointer's position, rounded to the nearest metre (shown as inches, for example `+14"`, when the `in` toggle is on). Guides are an overlay, never exported to PNG |
 | `Escape` | Deselect all |
 | `R` | Rotate selected — prompt for new θ in degrees (CCW, mathematical convention) |
 | `C` | Copy selected — duplicates `place:` lines; copies become new selection |
@@ -207,6 +208,7 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.57 | 2026-12-22 | Hover guides: thin light-orange horizontal and vertical lines follow the mouse across the canvas; where they meet the top and left rulers a stronger orange tick (half the ruler tick length) and a `-12m` / `+15m` coordinate label appear, rounded to the nearest unit and shown in inches when the `in` toggle is on. Drawn on a separate `#hover-canvas` overlay (`drawHoverGuides()` in `cad-render.js`), so moving the mouse does not redraw the drawing; not included in PNG export |
 | v1.56 | 2026-12-22 | Added seven drawings for the scenario The Meridian Concourse: `meridian-zone1-apron`, `meridian-zone2-concourse`, `meridian-zone3-infrastructure`, `meridian-section`, `meridian-sedimental-value`, `meridian-halcourt-apron`, `meridian-dropship-locker` (all in `tc3/`); drawings.json updated. No code changes |
 | v1.55 | 2026-12-22 | Added `tc3/alizarin-garage.tc3` (garage ground floor: entry ramp, drive aisle, parking and service bays, fuel store, office, paint bay, cargo lift and stairs) and `tc3/alizarin-berth-roof.tc3` (rooftop berth with the Star Bird hull footprint from `star-bird-1.tc3`) for the scenario Are Old Friends Electric; both added to `json/drawings.json` |
 | v1.54 | 2026-12-22 | Removed a duplicate `⚬ Components` toolbar link in `index.html` (two identical links opened the component editor; kept the one grouped with the view toggles that opens in a new tab) |

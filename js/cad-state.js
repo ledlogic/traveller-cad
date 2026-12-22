@@ -12,6 +12,7 @@ let showAnchors = false;
 let showStaff = true;
 let showInches = false;  // when true, ruler labels show inches (1.5m = 1in)
 let hoverWx = null, hoverWy = null;
+let hoverSx = null, hoverSy = null;   // pointer position in canvas CSS pixels, drives the hover guides
 let cursorLineNum = -1;   // 1-based line number of cursor in script editor
 let zoomLevel = 1.0;   // multiplier on top of the fit-to-canvas scale
 let panX = 0, panY = 0; // pan offset in screen pixels
@@ -30,6 +31,7 @@ const el = {
   infoBar: document.getElementById('infoBar'),
   canvasHost: document.getElementById('canvasHost'),
   canvas: document.getElementById('stage-canvas'),
+  hoverCanvas: document.getElementById('hover-canvas'),
   btnRender: document.getElementById('btnRender'),
   btnNew: document.getElementById('btnNew'),
   btnLoad: document.getElementById('btnLoad'),

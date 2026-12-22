@@ -397,6 +397,8 @@ el.canvas.addEventListener('mousemove', (e) => {
   const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
   hoverWx = viewport.x1 + (sx - viewport.offsetX) / viewport.scale;
   hoverWy = viewport.y2 - (sy - viewport.offsetY) / viewport.scale;
+  hoverSx = sx; hoverSy = sy;
+  drawHoverGuides();
 
   // Coords — fixed width, never grows
   el.hud.style.display = '';
@@ -456,6 +458,8 @@ el.canvas.addEventListener('mouseleave', () => {
   el.hud.style.display = 'none';
   el.infoBar.style.display = 'none';
   hoverWx = null; hoverWy = null;
+  hoverSx = null; hoverSy = null;
+  drawHoverGuides();
   if (showAnchors) renderCanvas();
 });
 
