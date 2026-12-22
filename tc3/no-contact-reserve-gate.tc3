@@ -1,0 +1,77 @@
+title No Contact: Reserve Gate and Visitor Centre (Area 1)
+units m
+world -36, -24, 36, 24
+grid 1.5
+wallwidth 0.25
+wallcolor #4d5a3c
+
+# Scale: 1 square = 1.5 m. North is up, into the Reserve. Chapter 2, section 2.29, Area 1.
+# At Alert: Red the Gate checks everything. The service track runs north to Area 2, the Boardwalk.
+
+# -- ACCESS ROAD AND APRON
+rect -6, -24, 6, -9, nowall
+^bg #b9ae93
+label -6, -20, 6, -19, Access road from the spur
+rect -27, -16.5, 27, -9, nowall
+^bg #d6c8a4
+label -27, -15.5, -6, -14.5, Visitor parking
+
+# -- FENCE LINE with the vehicle gate in it
+wall -36, -9, -7.5, -9, 0.3 #5a5a5a
+wall 7.5, -9, 36, -9, 0.3 #5a5a5a
+rect -7.5, -10.5, -6, -7.5
+^bg #9aa090
+label -12, -12.6, -3, -11.4, Guard post
+rect 6, -10.5, 7.5, -7.5
+^bg #9aa090
+wall -6, -9, 6, -9, 0.2 #c0392b
+label -5, -9.9, 5, -8.4, Barrier arm
+label -36, -9.0, -12, -8.0, Reserve fence line
+
+# -- VISITOR CENTRE: a tin-roofed hall
+rect -15, -6, 15, 7.5
+^bg #efe6cf
+label -15, 5.6, 15, 6.9, TIN-ROOFED HALL
+door -3, -6, 3, -6
+label -6, -7.4, 6, -6.4, Public entrance
+
+# Sign-in counter, staffed by Visitor Services Officer Tolliver
+rect -10.5, -3.9, 1.5, -2.7
+^bg #b8905a
+label -10.5, -3.6, 1.5, -2.9, Sign-in counter
+label -10.5, -5.2, 1.5, -4.2, Tolliver at the counter
+rect -6.5, -2.7, -5.2, -1.9
+^bg #6e5a3a
+label -9, -1.0, -3, -0.2, Ledger
+
+# Form racks along the west wall
+rect -14.6, -2.5, -14, 4
+^bg #8a7a5a
+label -14.5, 4.2, -9, 5.2, Form racks
+
+# Waiting benches
+place couch, 9, -4.2, 0.9, 0
+place couch, 12.5, -1.5, 0.9, 90
+place chair_rect, 6.5, -4.2, 0.8, 0
+
+# Pruitt's office, in the back
+rect 3, 0, 15, 7.5
+^bg #e6d9be
+label 3, 4.4, 15, 5.6, Pruitt's office
+door 3, 1.5, 3, 3
+place desk, 11.2, 4.2, 1, 0
+place chair_rect, 11.2, 2.8, 0.8, 180
+place locker, 14, 1.2, 0.8, 0
+label 3.2, 0.5, 15, 1.5, Desk and logbook
+
+# Staff-only back door onto the service track
+door -7.5, 7.5, -4.5, 7.5
+label -10, 8.0, -2, 9.0, Staff door
+
+# -- SERVICE TRACK north to Area 2, the Boardwalk
+rect -4.5, 9, 4.5, 24, nowall
+^bg #b9ae93
+label -4.5, 18, 4.5, 19, Service track north
+label -4.5, 20.5, 4.5, 21.6, To Area 2, the Boardwalk
+
+label -36, -23.8, 36, -22.4, Ledger lists the pickup's cover names and the Area 13 walk-in permit.

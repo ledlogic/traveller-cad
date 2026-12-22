@@ -1,0 +1,75 @@
+title No Contact: The Terrace (Area 12)
+units m
+world -90, -60, 90, 60
+grid 1.5
+wallwidth 0.25
+wallcolor #5a4a3a
+
+# Scale: 1 square = 1.5 m. Chapter 2, section 2.29, Area 12. CLOSED. The Y1113 disaster site.
+# A broken shelf three to ten metres above the Sink. The ground rings hollow underfoot.
+
+# -- THE SHELF
+rect -84, -36, 84, 51, nowall
+^bg #cbbf98
+label -50, 51.5, 50, 55, Area 11, the Drift Meadows, to the north
+
+# -- THE DROP to the Sink (south edge)
+rect -84, -60, 84, -36, nowall
+^bg #7a6a5a
+hatch -84, -60, 84, -36, 45, 1.5
+label -50, -53, 50, -48, THE SINK, Area 14, a breathing mat below
+label -50, -47, 50, -43, Drop of three to ten metres along the whole edge
+
+@component sinkhole
+  oval -2.5, -2.5, 2.5, 2.5
+  oval -1.5, -1.5, 1.5, 1.5
+@end
+
+# -- SINKHOLES: dozens, voids below
+place sinkhole, -72, 36, 1.0, 0
+place sinkhole, -60, 24, 0.8, 0
+place sinkhole, -58, 40, 1.2, 0
+place sinkhole, -48, 30, 0.9, 0
+place sinkhole, -40, 14, 1.1, 0
+place sinkhole, -36, 40, 0.8, 0
+place sinkhole, -28, 24, 1.0, 0
+place sinkhole, -20, 8, 1.3, 0
+place sinkhole, -12, 38, 0.9, 0
+place sinkhole, -4, 20, 1.0, 0
+place sinkhole, 6, 34, 1.1, 0
+place sinkhole, 12, 12, 0.8, 0
+place sinkhole, 20, 26, 1.2, 0
+place sinkhole, 30, 6, 0.9, 0
+place sinkhole, 34, 40, 1.0, 0
+place sinkhole, 44, 20, 1.1, 0
+place sinkhole, 52, 34, 0.8, 0
+place sinkhole, 60, 12, 1.0, 0
+place sinkhole, 68, 28, 1.2, 0
+place sinkhole, 74, 42, 0.9, 0
+place sinkhole, -70, 6, 0.9, 0
+place sinkhole, -52, -2, 1.1, 0
+place sinkhole, -30, -8, 0.8, 0
+place sinkhole, -8, -4, 1.0, 0
+place sinkhole, 16, -10, 1.2, 0
+place sinkhole, 40, -14, 0.9, 0
+place sinkhole, 62, -4, 1.0, 0
+place sinkhole, 76, -18, 0.8, 0
+
+# -- TWO SURVIVING TUNNELS from the Y1113 collapse, running toward the Sink
+rect -50, -34.5, -44, 10
+^bg #6e6254
+^opacity 0.85
+label -43, -16, -13, -12, West tunnel
+label -43, -22, -13, -17.5, Trapped pickup members, alive but unable to climb out
+rect 26, -34.5, 32, 4
+^bg #6e6254
+^opacity 0.85
+label 34, -16, 76, -12, East tunnel
+label 34, -22, 76, -17.5, Fluid seeps through the walls
+
+# -- WHERE THE TABLE ARRIVES: the dry wash from the Maintenance Yard
+rect -6, 36, 6, 51, nowall
+^bg #b9ae93
+label -18, 40, 18, 44, From Area 9, via the Meadows
+
+label -90, 56.5, 90, 59.5, Crossed circles are sinkholes: Athletics (dexterity) or Recon to walk safely. Failure drops the walker 1D metres into a warm, damp void.

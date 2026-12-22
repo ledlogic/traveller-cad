@@ -3,7 +3,7 @@
 **A browser-based, text-command CAD tool for designing starship and submarine deck plans in the style of Traveller Starship Geomorphs 2.0.**
 
 - **Started:** 2026-07-23
-- **Current version:** v1.57
+- **Current version:** v1.58
 - **License:** Anthropic / CC BY-NC 4.0 (geomorph symbols derived from Pearce Design Studio, LLC)
 
 ---
@@ -208,6 +208,7 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.58 | 2026-12-22 | Added nine drawings for the scenario No Contact (`no-contact-motel`, `no-contact-reserve-gate`, `no-contact-ranger-tower`, `no-contact-tower-basement`, `no-contact-feed-terminal`, `no-contact-maintenance-yard`, `no-contact-orchard`, `no-contact-terrace`, `no-contact-soft-landing`, all in `tc3/`); drawings.json updated. No code changes |
 | v1.57 | 2026-12-22 | Hover guides: thin light-orange horizontal and vertical lines follow the mouse across the canvas; where they meet the top and left rulers a stronger orange tick (half the ruler tick length) and a `-12m` / `+15m` coordinate label appear, rounded to the nearest unit and shown in inches when the `in` toggle is on. Drawn on a separate `#hover-canvas` overlay (`drawHoverGuides()` in `cad-render.js`), so moving the mouse does not redraw the drawing; not included in PNG export |
 | v1.56 | 2026-12-22 | Added seven drawings for the scenario The Meridian Concourse: `meridian-zone1-apron`, `meridian-zone2-concourse`, `meridian-zone3-infrastructure`, `meridian-section`, `meridian-sedimental-value`, `meridian-halcourt-apron`, `meridian-dropship-locker` (all in `tc3/`); drawings.json updated. No code changes |
 | v1.55 | 2026-12-22 | Added `tc3/alizarin-garage.tc3` (garage ground floor: entry ramp, drive aisle, parking and service bays, fuel store, office, paint bay, cargo lift and stairs) and `tc3/alizarin-berth-roof.tc3` (rooftop berth with the Star Bird hull footprint from `star-bird-1.tc3`) for the scenario Are Old Friends Electric; both added to `json/drawings.json` |

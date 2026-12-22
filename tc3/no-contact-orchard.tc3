@@ -1,0 +1,82 @@
+title No Contact: The Orchard (Area 13)
+units m
+world -66, -45, 66, 45
+grid 1.5
+wallwidth 0.2
+wallcolor #5a6b4d
+
+# Scale: 1 square = 1.5 m. Chapter 2, section 2.29, Area 13. CLOSED. The pickup's camp.
+# An Egg-bloom grove of thirty-odd plants, 6 to 10 m tall, closed at midday and opening at dusk.
+
+# -- GROUND
+rect -63, -42, 63, 42, nowall
+^bg #cbbf98
+^opacity 0.8
+label -40, 37, 40, 41, Open ground, dry soil, hollow in places
+
+@component bloom
+  oval -3, -3, 3, 3
+  oval -1.8, -1.8, 1.8, 1.8
+  wall -3, 0, 3, 0
+  wall 0, -3, 0, 3
+@end
+@component tent
+  rect -1.5, -1, 1.5, 1
+  wall -1.5, -1, 0, 1
+  wall 1.5, -1, 0, 1
+@end
+
+# -- THE GROVE: thirty Egg-blooms, nearest the Sink in the south
+place bloom, -42, 24, 1.0, 0
+place bloom, -30, 30, 0.9, 0
+place bloom, -18, 22, 1.1, 0
+place bloom, -6, 31, 1.0, 0
+place bloom, 8, 24, 0.9, 0
+place bloom, 20, 30, 1.2, 0
+place bloom, 33, 22, 1.0, 0
+place bloom, 45, 29, 0.9, 0
+place bloom, -48, 10, 1.1, 0
+place bloom, -35, 13, 1.0, 0
+place bloom, -22, 8, 0.9, 0
+place bloom, -9, 14, 1.2, 0
+place bloom, 5, 9, 1.0, 0
+place bloom, 18, 14, 1.1, 0
+place bloom, 31, 8, 0.9, 0
+place bloom, 46, 12, 1.0, 0
+place bloom, -45, -5, 1.0, 0
+place bloom, -33, -8, 1.2, 0
+place bloom, -20, -2, 0.9, 0
+place bloom, 24, -6, 1.1, 0
+place bloom, 37, -2, 1.0, 0
+place bloom, 49, -9, 0.9, 0
+place bloom, -40, -22, 0.9, 0
+place bloom, -28, -26, 1.1, 0
+place bloom, -14, -22, 1.0, 0
+place bloom, 2, -28, 1.2, 0
+place bloom, 16, -23, 0.9, 0
+place bloom, 30, -27, 1.0, 0
+place bloom, 43, -22, 1.1, 0
+place bloom, 55, -28, 0.9, 0
+
+# -- THE PICKUP'S CAMP: four tents staked out neatly, a few metres from the nearest bloom
+place tent, -8, -4, 1.6, 0
+place tent, 0, -7, 1.6, 0
+place tent, 8, -4, 1.6, 0
+place tent, 0, 2, 1.6, 0
+label -16, -13, 16, -9.5, Pickup camp, four tents, gear inside
+
+# -- CAPTURED CREW: sedated and upright inside four open blooms
+label -42, 16.5, -28, 19.5, Captive
+label -16, 17.5, -2, 20.5, Captive
+label -2, 11.5, 12, 14.5, Captive
+label 18, -4, 32, -1, Captive
+
+# -- THE WAY IN: the Maintenance Yard approach and the way on to the Sink
+rect -6, -42, 6, -33, nowall
+^bg #b9ae93
+label -14, -37, 14, -34, From Area 12, the Terrace
+rect -6, 33, 6, 42, nowall
+^bg #cdbb98
+label -14, 35, 14, 38, To Area 14, the Sink
+
+label -66, -44.8, 66, -42.6, Crossed ovals are Egg-blooms. Blooms open slowly at dusk. Each Captive label sits beside an open bloom with a crew member upright inside it.

@@ -1,0 +1,88 @@
+title No Contact: Feed Line Terminal (Area 8)
+units m
+world -42, -30, 42, 30
+grid 1.5
+wallwidth 0.25
+wallcolor #4d5a3c
+
+# Scale: 1 square = 1.5 m. Chapter 2, section 2.29, Area 8, and Chapter 7, section 7.3 (Route A).
+# End of the slurry pipeline and the rail spur. Active, gate-checked. Del's destination.
+
+# -- SERVICE TRACK arriving from the Gate and the checkpoint
+rect -42, -27, 42, -21, nowall
+^bg #b9ae93
+label -30, -25, 0, -23.5, Service track from the Gate (6 km)
+
+# -- GATE CHECK
+rect -6, -21, 6, -15, nowall
+^bg #cdbb98
+label -6, -17.2, 6, -16, Gate check, manifest and stamp
+rect 6.5, -21, 8, -17
+^bg #9aa090
+label 8.5, -19.5, 16, -18.5, Guard post
+wall -9, -21, -6.5, -21, 0.3 #5a5a5a
+wall 6.5, -21, 9, -21, 0.3 #5a5a5a
+
+# -- TRUCK DOCKS: three bays and a raised dock
+rect -24, -15, 15, -9, nowall
+^bg #d6c8a4
+label -24, -15, 15, -14.2, Truck apron
+rect -24, -9, 15, -4.5
+^bg #c9c0aa
+label -24, -7.5, 15, -6.3, LOADING DOCK
+rect -21, -15, -12, -9
+^bg #bdb6a4
+label -21, -12.5, -12, -11.5, Bay 1
+rect -10.5, -15, -1.5, -9
+^bg #bdb6a4
+label -10.5, -12.5, -1.5, -11.5, Bay 2
+rect 0, -15, 9, -9
+^bg #bdb6a4
+label 0, -12.5, 9, -11.5, Bay 3, the Gravy Train
+door -19.5, -4.5, -13.5, -4.5
+door -9, -4.5, -3, -4.5
+door 1.5, -4.5, 7.5, -4.5
+
+# -- MANIFEST OFFICE with the stamp
+rect 16.5, -9, 33, 0
+^bg #e6d9be
+label 16.5, -5, 33, -3.8, MANIFEST OFFICE
+label 16.5, -6.4, 33, -5.4, The stamp
+place desk, 25, -1.8, 1, 0
+place chair_rect, 25, -3, 0.8, 180
+place locker, 31.5, -1.2, 0.8, 0
+door 16.5, -7, 16.5, -5.5
+label 16.5, -1, 33, 0.1, Stamped manifests, sealed door
+
+# -- THE PUMP HOUSE: the constant low hum that stops at Alert: Black
+rect -24, -3, -9, 9
+^bg #cdd0d6
+label -24, 3, -9, 4.4, PUMP HOUSE
+label -24, 1.4, -9, 2.4, Low hum, felt in the floor
+oval -21, 5, -16.5, 8.5
+oval -15.5, 5, -11, 8.5
+door -9, 0, -9, 1.5
+
+# -- SLURRY TANKS AND PIPELINE
+oval -6, 6, 6, 18
+^bg #b9c2b0
+label -6, 11.4, 6, 12.6, SLURRY TANK
+oval 9, 6, 21, 18
+^bg #b9c2b0
+label 9, 11.4, 21, 12.6, SLURRY TANK
+wall 0, 6, 0, 3, 0.7 #5a6b4d
+wall -9, 3, 0, 3, 0.7 #5a6b4d
+wall 15, 6, 15, 3, 0.7 #5a6b4d
+wall 0, 3, 15, 3, 0.7 #5a6b4d
+wall 6, 12, 9, 12, 0.7 #5a6b4d
+label -24, 20.5, 0, 21.8, Buried pipeline arrives from the Sink, Area 14
+
+# -- RAIL SPUR AND TRUCK-OFF
+wall -42, 24, 42, 24, 0.2 #444444
+wall -42, 25.5, 42, 25.5, 0.2 #444444
+label -36, 26.8, -12, 28, Rail spur to the Reserve boundary
+
+# -- RANGER OBSERVATION POST
+rect 24, 6, 33, 15
+^bg #efe6cf
+label 24, 10, 33, 11.2, Ranger post

@@ -1,0 +1,69 @@
+title No Contact: Courier-Sloop Soft Landing (100 dTon)
+units m
+world -21, -9, 21, 9
+grid 1.5
+wallwidth 0.25
+wallcolor #3a4a5c
+
+# Scale: 1 square = 1.5 m. Chapter 5, section 5.5. Bow to the east. Single deck, drawn at half height.
+# TL11 SolSec courier-sloop, Jump-1, matte-grey hull. A dry-wash boulder from above.
+
+# -- HULL
+rect -19.5, -7.5, 13.5, 7.5
+^bg #dfe3ea
+semicircle 13.5, -7.5, 21, 7.5, left
+^bg #dfe3ea
+
+# -- COCKPIT (bow)
+rect 12, -4.5, 19.5, 4.5, nowall
+^bg #cfd8e6
+label 13, 0.2, 19, 1.4, COCKPIT
+place console, 17.2, -2.2, 1, 0
+place console, 17.2, 2.2, 1, 0
+place chair_rect, 15.5, -2.2, 0.8, 0
+place chair_rect, 15.5, 2.2, 0.8, 0
+label 12.5, -4.2, 18.5, -3.2, Flight computer, last log 12:40
+wall 12, -4.5, 12, 4.5, 0.3 #3a4a5c
+door 12, -1.5, 12, 1.5
+
+# -- AIRLOCK AND HATCH, port side, with the comm panel
+rect 3, 4.5, 12, 7.5
+^bg #cfd8e6
+label 3, 5.5, 12, 6.7, Airlock
+door 4.5, 7.5, 10.5, 7.5
+^locked
+label 3, 7.8, 12, 8.9, Hatch, two fobs or the codeword
+place console, 11.2, 5.2, 0.7, 0
+door 6, 4.5, 9, 4.5
+
+# -- CARGO HOLD with four cots
+rect -12, -7.5, 12, 4.5, nowall
+^bg #e9ecf2
+label -12, 0, 12, 1.4, CARGO HOLD
+place bed, -9, -4.5, 0.9, 0
+place bed, -5, -4.5, 0.9, 0
+place bed, -1, -4.5, 0.9, 0
+place bed, 3, -4.5, 0.9, 0
+label -10.5, -6.8, 5, -6, Four cots
+
+# -- THE EQUIPMENT LOCKER with the two empty cradles
+rect -12, 0.6, -5.5, 3.9
+^bg #cdd0d6
+^wallwidth 0.4
+label -12, 2.4, -5.5, 3.4, Locked equipment locker
+label -12, 1.1, -5.5, 2.1, Two cradles, both empty
+door -5.5, 1.5, -5.5, 3
+^locked
+place locker, -10.5, 2.5, 0.7, 0
+place locker, -8, 2.5, 0.7, 0
+
+# -- ENGINEERING AND DRIVE (stern)
+rect -19.5, -7.5, -12, 7.5
+^bg #d0d5de
+label -19.5, 5.6, -12, 6.8, ENGINEERING
+label -19.5, -6.8, -12, -5.8, Jump drive, power plant
+oval -18, -4, -13.5, -1
+oval -18, 1, -13.5, 4
+door -12, -1.5, -12, 1.5
+
+label -21, -8.7, 21, -7.9, Dry wash 11 km north of Area 13. Fuel for one lift and one jump.

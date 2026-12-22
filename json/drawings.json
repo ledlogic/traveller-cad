@@ -179,6 +179,60 @@
       "file": "tc3/meridian-dropship-locker.tc3",
       "title": "Dropship Wreck and Equipment Locker",
       "description": "Confederation dropship and the six-compartment locker."
+    },
+    {
+      "id": "no-contact-motel",
+      "file": "tc3/no-contact-motel.tc3",
+      "title": "No Contact: Motel Yermo and Grounds",
+      "description": "Office, lobby, Rooms 1 to 4, rear corridor, the restaurant across the lot, the covered walkway, the gravel lot and the cabins (Chapter 2, sections 2.11 to 2.14)."
+    },
+    {
+      "id": "no-contact-reserve-gate",
+      "file": "tc3/no-contact-reserve-gate.tc3",
+      "title": "No Contact: Reserve Gate and Visitor Centre (Area 1)",
+      "description": "Tin-roofed hall, sign-in counter, form racks, Pruitt's office, the barrier and the fence line (Chapter 2, section 2.29, Area 1)."
+    },
+    {
+      "id": "no-contact-ranger-tower",
+      "file": "tc3/no-contact-ranger-tower.tc3",
+      "title": "No Contact: Overlook Tower, Ground Floor (Area 7)",
+      "description": "Ranger duty room, Quill's office, the hardened Ranger Armoury, the stairs down and up, and the radio mast (Chapter 2, section 2.29, Area 7)."
+    },
+    {
+      "id": "no-contact-tower-basement",
+      "file": "tc3/no-contact-tower-basement.tc3",
+      "title": "No Contact: Overlook Tower, Basement Incident Room (Area 7)",
+      "description": "Incident Room, holding cells, interview room and the evidence cage that holds the four key fobs (Chapter 2, section 2.29; Chapter 5, section 5.6)."
+    },
+    {
+      "id": "no-contact-feed-terminal",
+      "file": "tc3/no-contact-feed-terminal.tc3",
+      "title": "No Contact: Feed Line Terminal (Area 8)",
+      "description": "Truck docks, the manifest office with the stamp, the pump house, slurry tanks, the rail spur and the gate check (Chapter 2, section 2.29, Area 8)."
+    },
+    {
+      "id": "no-contact-maintenance-yard",
+      "file": "tc3/no-contact-maintenance-yard.tc3",
+      "title": "No Contact: Maintenance Yard and Mole Shed (Area 9)",
+      "description": "Two-bay mole shed with Maggie and Lazarus, the workshop, parts store, Gus Teller's office and the fuel store (Chapter 2, section 2.29, Area 9; Chapter 5, section 5.4)."
+    },
+    {
+      "id": "no-contact-soft-landing",
+      "file": "tc3/no-contact-soft-landing.tc3",
+      "title": "No Contact: Courier-Sloop Soft Landing (100 dTon)",
+      "description": "Cockpit, airlock hatch, four-cot hold, the locker with two empty cradles and engineering (Chapter 5, section 5.5)."
+    },
+    {
+      "id": "no-contact-orchard",
+      "file": "tc3/no-contact-orchard.tc3",
+      "title": "No Contact: The Orchard (Area 13)",
+      "description": "The Egg-bloom grove, the pickup's staked-out camp and the captives inside the open blooms (Chapter 2, section 2.29, Area 13)."
+    },
+    {
+      "id": "no-contact-terrace",
+      "file": "tc3/no-contact-terrace.tc3",
+      "title": "No Contact: The Terrace (Area 12)",
+      "description": "The collapsed shelf above the Sink: sinkholes, the two surviving tunnels and the drop to Area 14 (Chapter 2, section 2.29, Area 12)."
     }
   ]
 }

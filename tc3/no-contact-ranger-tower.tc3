@@ -1,0 +1,86 @@
+title No Contact: Overlook Tower, Ground Floor (Area 7)
+units m
+world -27, -21, 27, 21
+grid 1.5
+wallwidth 0.3
+wallcolor #4d5a3c
+
+# Scale: 1 square = 1.5 m. Chapter 2, section 2.29, Area 7: staff only.
+# The Ranger Armoury sits at the base of the Tower beside the stairs down to the Incident Room.
+
+# -- BUILDING FOOTPRINT
+rect -21, -12, 21, 12
+
+# -- SOUTH ROW
+rect -21, -12, -6, -4.5
+^bg #e6d9be
+label -21, -9, -6, -7.8, Ranger duty room
+door -6, -9, -6, -7.5
+place weapons_locker, -19.5, -5.6, 0.8, 0
+place weapons_locker, -17.4, -5.6, 0.8, 0
+place desk, -11, -10.4, 0.8, 0
+place chair_rect, -11, -9, 0.8, 180
+label -21, -6.3, -13, -5.5, Rifle rack, locked
+rect -6, -12, 6, -4.5
+^bg #efe6cf
+label -6, -9.2, 6, -8, Entry hall
+door -3, -12, 3, -12
+label -6, -13.6, 6, -12.6, Staff entrance, keycard
+rect 6, -12, 21, -4.5
+^bg #e6d9be
+label 6, -9, 21, -7.8, Lockers and washroom
+door 6, -9, 6, -7.5
+
+# -- CORRIDOR
+rect -21, -4.5, 21, -1.5
+^bg #f3e8d3
+label -8, -3.7, 8, -2.3, Corridor
+door -3, -4.5, 3, -4.5
+door -15, -1.5, -13.5, -1.5
+door -3, -1.5, 0, -1.5
+door 4, -1.5, 6.5, -1.5
+
+# -- QUILL'S OFFICE (Ranger-Supervisor)
+rect -21, -1.5, -9, 12
+^bg #efe6cf
+label -21, 8.3, -9, 9.5, Quill's office
+place desk, -17.5, 3.5, 1, 90
+place chair_rect, -15.9, 3.5, 0.8, 270
+place locker, -20.3, 11, 0.8, 0
+
+# -- TOWER BASE with the stairs up to the Overlook cab and radio room
+rect -9, -1.5, 3, 12
+^bg #f1e6d2
+label -9, 9.8, 3, 11, Tower base
+stairs -6, 1, 0, 0, 1, 0, 0, 8, 4, -6, 8, 4, 0.3
+label -9, -0.9, 3, 0, Stairs up to the Overlook
+
+# -- STAIR LANDING and the stairs down to the Incident Room
+rect 3, -1.5, 7.5, 4.5
+^bg #efe6cf
+label 3, 0.5, 7.5, 1.5, Landing
+stairs 3, 4.5, 0, 7.5, 4.5, 0, 7.5, 12, -2.2, 3, 12, -2.2, 0.3
+label 3, 7.2, 7.5, 8.2, Down
+label 3, 5.6, 7.5, 6.6, Incident Room
+
+# -- THE RANGER ARMOURY (hardened, beside the stairs)
+rect 7.5, -1.5, 21, 12
+^bg #cdd0d6
+^wallwidth 0.5
+label 7.5, 7.5, 21, 8.8, RANGER ARMOURY
+label 7.5, 6.2, 21, 7.2, Equipment, Misc., Containment
+door 7.5, 1.5, 7.5, 3
+^locked
+label 7.8, -0.9, 21, 0, Armour 8, Structure 40, keypad and override
+place locker, 9, 10.8, 0.8, 0
+place locker, 11, 10.8, 0.8, 0
+place weapons_locker, 13, 10.8, 0.8, 0
+place weapons_locker, 15, 10.8, 0.8, 0
+place weapons_locker, 17, 10.8, 0.8, 0
+place locker, 19, 10.8, 0.8, 0
+
+# -- THE RADIO MAST outside the north-east corner
+oval 22, 9, 25, 12
+label 20.5, 12.4, 26.5, 13.4, Radio mast
+
+label -27, -20.6, 27, -19.4, The basement Incident Room is below the stairs. The Overlook cab is above the tower base.

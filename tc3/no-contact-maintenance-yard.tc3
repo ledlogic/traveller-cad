@@ -1,0 +1,78 @@
+title No Contact: Maintenance Yard and Mole Shed (Area 9)
+units m
+world -39, -30, 39, 30
+grid 1.5
+wallwidth 0.25
+wallcolor #4d5a3c
+
+# Scale: 1 square = 1.5 m. Chapter 2, section 2.29, Area 9, and Chapter 5, section 5.4 (the moles).
+# Staff only. Gus Teller's domain. The two moles start from here.
+
+# -- YARD FENCE
+rect -36, -24, 36, 24, nowall
+^bg #d6c8a4
+wall -36, -24, 36, -24, 0.3 #5a5a5a
+wall -36, 24, 36, 24, 0.3 #5a5a5a
+wall -36, -24, -36, 24, 0.3 #5a5a5a
+wall 36, -24, 36, 24, 0.3 #5a5a5a
+rect -4.5, -24.6, 4.5, -23.4
+^bg #b9ae93
+label -9, -27, 9, -25.8, Service gate, from Area 8
+
+# -- MOLE SHED: two bays
+rect -33, 3, -3, 21
+^bg #cdd0d6
+label -33, 18, -3, 19.4, MOLE SHED
+rect -33, 3, -18, 15
+label -33, 4, -18, 5.2, Bay 1
+rect -18, 3, -3, 15
+label -18, 4, -3, 5.2, Bay 2
+door -31.5, 3, -19.5, 3
+door -16.5, 3, -4.5, 3
+@component mole
+  oval -1.5, -5, 1.5, 5
+  rect -0.9, 2, 0.9, 4.2
+  rect -1.5, -3, -0.2, 1
+  rect 0.2, -3, 1.5, 1
+@end
+place mole, -25.5, 9, 1, 90
+label -33, 11.4, -18, 12.6, Mole-1 Maggie, running
+place mole, -10.5, 9, 1.1, 90
+label -18, 11.4, -3, 12.6, Mole-2 Lazarus, needs a fan belt
+
+# -- WORKSHOP and PARTS STORE
+rect 3, 6, 21, 21
+^bg #e6d9be
+label 3, 14, 21, 15.4, WORKSHOP
+place locker, 5, 19.8, 0.8, 0
+place locker, 7, 19.8, 0.8, 0
+place desk, 15, 8.5, 1, 0
+label 3, 7.5, 21, 8.5, Bench, tools, fan belts
+rect 21, 6, 33, 21
+^bg #cdbb98
+label 21, 13, 33, 14.4, PARTS STORE
+door 3, 10, 3, 12
+door 21, 10, 21, 12
+
+# -- GUS TELLER'S OFFICE and the yard shack
+rect 3, -3, 15, 6
+^bg #efe6cf
+label 3, 1.4, 15, 2.6, Gus Teller's office
+place desk, 9, 3.5, 0.9, 0
+door 6, -3, 9, -3
+
+# -- FUEL STORE and service vehicles
+rect 24, -6, 33, 3
+^bg #bdb6a4
+label 24, -2, 33, -1, Fuel store
+rect -30, -21, -21, -12
+^bg #c9c0aa
+label -30, -17.2, -21, -16, Service truck
+rect -18, -21, -9, -12
+^bg #c9c0aa
+label -18, -17.2, -9, -16, Utility trailer
+rect 3, -21, 15, -12
+^bg #c9c0aa
+label 3, -17.2, 15, -16, Ranger pickup
+
+label -39, -29.4, 39, -28.2, The best route to the Orchard is soil from this yard to Area 12 (3.5 km), then the Terrace tunnels.
