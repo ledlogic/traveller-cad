@@ -1,0 +1,158 @@
+title Meridian Concourse: Zone Three, The Infrastructure Deck (Lower Level and Mainframes)
+units m
+world -90, -70, 90, 52
+grid 3
+wallwidth 0.45
+wallcolor #5a1e1e
+componentthickness 0.15
+
+# Zone Three, Chapter 8 section 8.2 and Appendix B. North is up.
+# Layout is HOMEBREW. Chapter 8 fixes: the lowest level, fully sealed and pressurised, warm from two server cores; ARBITER (Heliarch) and COUNTERSIGN (K-S) each in a hardened core on opposite sides;
+# a blast-collapsed corridor that once joined them (the Day 11 site, a low-level radiation spot, and the campaign's tensest structural check); fabrication and repair bays on both sides;
+# a buried lab annex cracked open behind a rubble fall (the worst radiation spot); and a shielded, still-running backup fission generator room behind the mainframes' own power feed.
+# Dimensions and the hub arrival are chosen here. The hub sits under the Zone Two service core, so the party arrives on neutral ground between the two cores.
+
+# -- SOLID ROCK AND STRUCTURE, rooms are drawn on top
+
+# -- ARBITER SIDE (west)
+rect -75, -12, -54, 12
+label -75.0, -2.0, -54.0, 2.0, ARBITER core
+^wallwidth 1.1
+door -54, -3, -54, 3
+rect -54, -4.5, -45, 4.5
+label -54.0, -1.5, -45.0, 1.5, Access hall
+door -45, -3, -45, 3
+rect -75, 15, -45, 39
+label -75.0, 25.0, -45.0, 29.0, ARBITER fab bay
+door -45, 24, -45, 28.5
+rect -75, -39, -45, -15
+label -75.0, -29.0, -45.0, -25.0, ARBITER repair bay
+door -45, -28.5, -45, -24
+rect -45, -39, -42, 39
+
+# -- COUNTERSIGN SIDE (east), mirror image
+rect 54, -12, 75, 12
+label 54.0, -2.0, 75.0, 2.0, COUNTERSIGN core
+^wallwidth 1.1
+door 54, -3, 54, 3
+rect 45, -4.5, 54, 4.5
+label 45.0, -1.5, 54.0, 1.5, Access hall
+door 45, -3, 45, 3
+rect 45, 15, 75, 39
+label 45.0, 25.0, 75.0, 29.0, K-S fab bay
+door 45, 24, 45, 28.5
+rect 45, -39, 75, -15
+label 45.0, -29.0, 75.0, -25.0, K-S repair bay
+door 45, -28.5, 45, -24
+rect 42, -39, 45, 39
+
+# -- THE COLLAPSED CONNECTING CORRIDOR, the Day 11 blast site
+rect -42, -6, 42, 6
+door -42, -3, -42, 3
+door 42, -3, 42, 3
+hatch -24, -6, 24, 6, 45, 0.9, #8a3a3a
+hatch -24, -6, 24, 6, -45, 0.9, #8a3a3a
+label -24, -1.5, 24, 1.5, Collapsed corridor
+label -24, -4.6, 24, -2.4, Low-level hot spot, structural check
+
+# -- THE BURIED LAB ANNEX, behind a rubble fall
+rect -30, -24, -12, -9
+label -30.0, -15.0, -12.0, -12.0, Buried lab annex
+^icon restricted
+rect -23, -9, -19, -6
+hatch -23, -9, -19, -6, 45, 0.6, #8a3a3a
+label -30, -22.6, -12, -20.4, Worst hot spot, isotope stock
+label -36, -8.6, -24, -6.4, Rubble fall
+
+# -- THE BACKUP FISSION GENERATOR ROOM and the mainframes' own power feed
+rect -9, -39, 9, -24
+label -9.0, -31.0, 9.0, -28.0, Fission generator
+^wallwidth 1.2
+^icon restricted
+label -9, -36.6, 9, -34.4, Shielded, running
+rect -42, -33, -9, -30
+label -42.0, -33.0, -9.0, -30.0, Power feed
+door -42, -32.5, -42, -30.5
+door -9, -32.5, -9, -30.5
+rect 9, -33, 42, -30
+label 9.0, -33.0, 42.0, -30.0, Power feed
+door 42, -32.5, 42, -30.5
+door 9, -32.5, 9, -30.5
+
+# -- SERVICE HUB, arrival from Zone Two, and the two service galleries
+rect -9, 24, 9, 39
+rect -4.5, 33, 4.5, 39
+label -4.5, 34.5, 4.5, 37.5, Stair, lift
+label -9, 26.0, 9, 29.0, Service hub
+rect -42, 28.5, -9, 33
+label -42.0, 29.25, -9.0, 32.25, West service gallery
+door -9, 29.5, -9, 32
+door -42, 29.5, -42, 32
+rect 9, 28.5, 42, 33
+label 9.0, 29.25, 42.0, 32.25, East service gallery
+door 9, 29.5, 9, 32
+door 42, 29.5, 42, 32
+
+# -- ROCK, every part of the block not covered by a room
+hatch -78, -42, 78, -39, 45, 1.5
+^wallwidth 0.03
+hatch -78, -39, -75, -15, 45, 1.5
+^wallwidth 0.03
+hatch -42, -39, -9, -33, 45, 1.5
+^wallwidth 0.03
+hatch 9, -39, 42, -33, 45, 1.5
+^wallwidth 0.03
+hatch 75, -39, 78, -15, 45, 1.5
+^wallwidth 0.03
+hatch -42, -30, -9, -24, 45, 1.5
+^wallwidth 0.03
+hatch 9, -30, 42, -24, 45, 1.5
+^wallwidth 0.03
+hatch -42, -24, -30, -9, 45, 1.5
+^wallwidth 0.03
+hatch -12, -24, 42, -9, 45, 1.5
+^wallwidth 0.03
+hatch -78, -15, -45, -12, 45, 1.5
+^wallwidth 0.03
+hatch 45, -15, 78, -12, 45, 1.5
+^wallwidth 0.03
+hatch -78, -12, -75, 12, 45, 1.5
+^wallwidth 0.03
+hatch -54, -12, -45, -4.5, 45, 1.5
+^wallwidth 0.03
+hatch 45, -12, 54, -4.5, 45, 1.5
+^wallwidth 0.03
+hatch 75, -12, 78, 12, 45, 1.5
+^wallwidth 0.03
+hatch -42, -9, -23, -6, 45, 1.5
+^wallwidth 0.03
+hatch -19, -9, 42, -6, 45, 1.5
+^wallwidth 0.03
+hatch -54, 4.5, -45, 12, 45, 1.5
+^wallwidth 0.03
+hatch 45, 4.5, 54, 12, 45, 1.5
+^wallwidth 0.03
+hatch -42, 6, 42, 24, 45, 1.5
+^wallwidth 0.03
+hatch -78, 12, -45, 15, 45, 1.5
+^wallwidth 0.03
+hatch 45, 12, 78, 15, 45, 1.5
+^wallwidth 0.03
+hatch -78, 15, -75, 39, 45, 1.5
+^wallwidth 0.03
+hatch 75, 15, 78, 39, 45, 1.5
+^wallwidth 0.03
+hatch -42, 24, -9, 28.5, 45, 1.5
+^wallwidth 0.03
+hatch 9, 24, 42, 28.5, 45, 1.5
+^wallwidth 0.03
+hatch -42, 33, -9, 39, 45, 1.5
+^wallwidth 0.03
+hatch 9, 33, 42, 39, 45, 1.5
+^wallwidth 0.03
+hatch -78, 39, 78, 42, 45, 1.5
+^wallwidth 0.03
+# -- LEGEND
+label -84, -56.5, 84, -53.5, Hazard symbols mark the radiation hot spots. The surface, bazaar level and rest of the site are clean (section 8.2).
+label -84, -60.5, 84, -57.5, Neither mainframe has had physical access to the other's core since 1094. Heavy activity in the collapsed corridor risks a secondary collapse.
+label -84, -64.5, 84, -61.5, Both mainframes know where the fission generator is and keep each other away from it. This is the only level where a character can live without a suit.

@@ -1,0 +1,180 @@
+title Meridian Concourse: Zone Two, The Arbitration Concourse (Mid Level and Bazaar)
+units m
+world -90, -64, 90, 50
+grid 3
+wallwidth 0.45
+wallcolor #1e4a6e
+componentthickness 0.15
+
+# Zone Two, Chapter 7 section 7.3 and the Arbitration Floor, Chapter 8 section 8.1. North is up.
+# Layout is HOMEBREW. Chapter 7 fixes: a sealed, once-pressurised level of shopfronts, brokerage stalls and customs offices, a central atrium called the Arbitration Floor
+# ringed by dispute terminals, a long central corridor of gardens, biohabs and zoos, a cargo ramp from Zone One, and no settled answer on which sections still hold air.
+# The five pressure sections P1 to P5 are bounded by bulkheads so the referee can decide, section by section, what holds air. Nothing here says which do.
+# Two further shopfront tiers stand above this one on the same footprint (three levels in all). Only the mid level is drawn.
+
+# -- ROCK, the cliff face the shops hang from
+hatch -88, 30, 88, 42, 45, 1.5
+hatch -88, -42, 88, -30, 45, 1.5
+hatch -88, -30, -80, 30, 45, 1.5
+hatch 80, -30, 88, 30, 45, 1.5
+
+# -- FLOOR AND PROMENADE
+rect -80, -30, 80, 30
+
+# -- SHOP ROWS, north (y 10 to 26) and south (y -26 to -10). Units are 9 m wide.
+rect -76, 10, -67, 26
+label -76.0, 20.2, -67.0, 23.8, Shop N1
+door -73, 10, -70, 10
+rect -76, -26, -67, -10
+label -76.0, -23.8, -67.0, -20.2, Shop S1
+door -73, -10, -70, -10
+rect -67, 10, -58, 26
+label -67.0, 20.2, -58.0, 23.8, Stall N2
+door -64, 10, -61, 10
+rect -67, -26, -58, -10
+label -67.0, -23.8, -58.0, -20.2, Shop S2
+door -64, -10, -61, -10
+rect -58, 10, -49, 26
+label -58.0, 20.2, -49.0, 23.8, Stall N3
+door -55, 10, -52, 10
+rect -58, -26, -49, -10
+label -58.0, -23.8, -49.0, -20.2, Shop S3
+door -55, -10, -52, -10
+rect -49, 10, -40, 26
+label -49.0, 20.2, -40.0, 23.8, Shop N4
+door -46, 10, -43, 10
+rect -49, -26, -40, -10
+label -49.0, -23.8, -40.0, -20.2, Stall S4
+door -46, -10, -43, -10
+rect -40, 10, -31, 26
+label -40.0, 20.2, -31.0, 23.8, Customs N5
+door -37, 10, -34, 10
+rect -40, -26, -31, -10
+label -40.0, -23.8, -31.0, -20.2, Shop S5
+door -37, -10, -34, -10
+rect -31, 10, -22, 26
+label -31.0, 20.2, -22.0, 23.8, Shop N6
+door -28, 10, -25, 10
+rect -31, -26, -22, -10
+label -31.0, -23.8, -22.0, -20.2, Shop S6
+door -28, -10, -25, -10
+rect 22, 10, 31, 26
+label 22.0, 20.2, 31.0, 23.8, Stall N7
+door 25, 10, 28, 10
+rect 22, -26, 31, -10
+label 22.0, -23.8, 31.0, -20.2, Shop S7
+door 25, -10, 28, -10
+rect 31, 10, 40, 26
+label 31.0, 20.2, 40.0, 23.8, Shop N8
+door 34, 10, 37, 10
+rect 31, -26, 40, -10
+label 31.0, -23.8, 40.0, -20.2, Shop S8
+door 34, -10, 37, -10
+rect 40, 10, 49, 26
+label 40.0, 20.2, 49.0, 23.8, Customs N9
+door 43, 10, 46, 10
+rect 40, -26, 49, -10
+label 40.0, -23.8, 49.0, -20.2, Shop S9
+door 43, -10, 46, -10
+rect 49, 10, 58, 26
+label 49.0, 20.2, 58.0, 23.8, Shop N10
+door 52, 10, 55, 10
+rect 49, -26, 58, -10
+label 49.0, -23.8, 58.0, -20.2, Stall S10
+door 52, -10, 55, -10
+rect 58, 10, 66, 26
+label 58.0, 20.2, 66.0, 23.8, Shop N11
+door 61, 10, 63, 10
+rect 58, -26, 66, -10
+label 58.0, -23.8, 66.0, -20.2, Shop S11
+door 61, -10, 63, -10
+
+# -- THE ARBITRATION FLOOR, a 44 m by 48 m atrium
+oval -22, -24, 22, 24
+rect -23, -6, -21, 6 nowall
+rect 21, -6, 23, 6 nowall
+
+# -- SERVICE CORE north of the atrium, stair and lift down to Zone Three
+rect -6, 24, 6, 30
+label -6.0, 25.8, 6.0, 28.2, Stair and lift
+door -3, 24, 3, 24
+
+# -- GARDENS, BIOHABS AND ZOOS down the centre of the promenade
+oval -74, -4, -62, 4
+label -74.0, -1.5, -62.0, 1.5, Biohab
+rect -54, -4, -44, 4
+label -54.0, -1.5, -44.0, 1.5, Garden
+rect -42, -4, -34, 4
+label -42.0, -1.5, -34.0, 1.5, Zoo
+rect 36, -4, 46, 4
+label 36.0, -1.5, 46.0, 1.5, Zoo
+rect 48, -4, 56, 4
+label 48.0, -1.5, 56.0, 1.5, Garden
+
+# -- PRESSURE BULKHEADS, red. Doors are the only crossings.
+wall -58, -10, -58, -4.5, 0.5 #b02020
+wall -58, 4.5, -58, 10, 0.5 #b02020
+door -58, -4.5, -58, 4.5 #b02020
+wall -31, -10, -31, -4.5, 0.5 #b02020
+wall -31, 4.5, -31, 10, 0.5 #b02020
+door -31, -4.5, -31, 4.5 #b02020
+wall 31, -10, 31, -4.5, 0.5 #b02020
+wall 31, 4.5, 31, 10, 0.5 #b02020
+door 31, -4.5, 31, 4.5 #b02020
+wall 58, -10, 58, -4.5, 0.5 #b02020
+wall 58, 4.5, 58, 10, 0.5 #b02020
+door 58, -4.5, 58, 4.5 #b02020
+label -80, 5.5, -58, 8.5, Section P1
+label -58, 5.5, -31, 8.5, Section P2
+label -31, -9.0, 31, -6.0, Section P3, the Arbitration Floor
+label 31, 5.5, 58, 8.5, Section P4
+label 58, -9.0, 66, -6.0, P5
+
+# -- ARRIVAL, the cargo ramp from Zone One lands at the east end
+rect 66, -10, 80, 10
+hatch 68, -10, 78, 10, 90, 1.5, #7799bb
+label 64, 11.3, 82, 13.7, Ramp from Zone One
+
+# -- COMPONENTS
+@component terminal
+  rect -1, -0.6, 1, 0.6
+@end
+@component wreck
+  rect -1.8, -1, 1.8, 1
+  wall -1.8, -1, 1.8, 1
+  wall -1.8, 1, 1.8, -1
+@end
+place terminal, 17.09, 7.85, 1, 112.5
+place terminal, 13.08, 14.5, 1, 135.0
+place terminal, 7.08, 18.94, 1, 157.5
+place terminal, -7.08, 18.94, 1, 202.5
+place terminal, -13.08, 14.5, 1, 225.0
+place terminal, -17.09, 7.85, 1, 247.5
+place terminal, -17.09, -7.85, 1, 292.5
+place terminal, -13.08, -14.5, 1, 315.0
+place terminal, -7.08, -18.94, 1, 337.5
+place terminal, -0.0, -20.5, 1, 360.0
+place terminal, 7.08, -18.94, 1, 382.5
+place terminal, 13.08, -14.5, 1, 405.0
+place terminal, 17.09, -7.85, 1, 427.5
+# -- The status board and the neutral terminal, both recognised by ARBITER and COUNTERSIGN
+oval -5, -3, 5, 3
+label -5.0, -0.9, 5.0, 0.9, Dispute board
+rect -2, -15.5, 2, -13.5
+label -12, -19.2, 12, -16.8, Neutral terminal
+
+# -- Wrecked combat automata from Days 8 to 11, left where they fell
+place wreck, -14, -8, 1, 58
+place wreck, 11, 9, 1, 104
+place wreck, -8, 12, 1, 160
+place wreck, 15, -11, 1, 72
+place wreck, -45, -7, 1, 24
+place wreck, -38, 6, 1, 112
+place wreck, 44, -7, 1, 107
+place wreck, 52, 7, 1, 25
+place wreck, 8, -6, 1, 38
+place wreck, -20, 2, 1, 46
+
+# -- LEGEND
+label -80, -53.5, 80, -50.5, Red lines are pressure bulkheads. Stall means brokerage stall. Which sections still hold air is the referee's call, room by room, via Engineer (life support) checks (section 7.3).
+label -80, -57.5, 80, -54.5, Crossed rectangles are wrecked combat automata. Two more shopfront tiers rise above this one. The stair and lift north of the atrium lead down to Zone Three.

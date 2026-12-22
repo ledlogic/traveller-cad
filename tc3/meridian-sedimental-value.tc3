@@ -1,0 +1,145 @@
+title Sedimental Value: Modified Far Trader, 200 tons, TL12 (Deck Plan)
+units m
+world -34, -48, 34, 34
+grid 1.5
+wallwidth 0.22
+wallcolor #1e4a3d
+componentthickness 0.08
+
+# Chapter 5 section 5.1. A chartered 200-ton far trader refitted for survey and salvage: extra cargo winching gear, a small drone bay, reinforced landing gear.
+# Bow points east. Deck A (above) is crew and bridge. Deck B (below) is engineering, hold, drone bay and fuel.
+# Layout is HOMEBREW. The Core Rulebook has no deck plan for this refit. Stateroom count, 13, matches the crew: three senior officers and ten PCs.
+
+rect -24, 5, 17, 23 noright
+semicircle 8, 5, 26, 23, left noflatwall
+rect -24, -23, 17, -5 noright
+semicircle 8, -23, 26, -5, left noflatwall
+# ====== DECK A, crew and bridge (centre line y 14) ======
+# -- Bridge in the bow
+semicircle 8, 5, 26, 23, left noflatwall
+label 17.5, 12.8, 26, 15.2, Bridge
+wall 17, 5, 17, 23, 0.22
+door 17, 12, 17, 16
+# -- North row, y 17 to 23: airlock, eight staterooms, sickbay
+rect -24, 17, -21, 23
+label -24.0, 19.0, -21.0, 21.0, Lock
+door -23.5, 17, -21.5, 17
+rect -21, 17, -18, 23
+label -21.0, 18.8, -18.0, 21.2, 1
+door -20.25, 17, -18.75, 17
+rect -18, 17, -15, 23
+label -18.0, 18.8, -15.0, 21.2, 2
+door -17.25, 17, -15.75, 17
+rect -15, 17, -12, 23
+label -15.0, 18.8, -12.0, 21.2, 3
+door -14.25, 17, -12.75, 17
+rect -12, 17, -9, 23
+label -12.0, 18.8, -9.0, 21.2, 4
+door -11.25, 17, -9.75, 17
+rect -9, 17, -6, 23
+label -9.0, 18.8, -6.0, 21.2, 5
+door -8.25, 17, -6.75, 17
+rect -6, 17, -3, 23
+label -6.0, 18.8, -3.0, 21.2, 6
+door -5.25, 17, -3.75, 17
+rect -3, 17, 0, 23
+label -3.0, 18.8, 0.0, 21.2, 7
+door -2.25, 17, -0.75, 17
+rect 0, 17, 3, 23
+label 0.0, 18.8, 3.0, 21.2, 8
+door 0.75, 17, 2.25, 17
+rect 3, 17, 17, 23
+label 3.0, 18.8, 17.0, 21.2, Sickbay
+door 8, 17, 11, 17
+# -- South row, y 5 to 11: airlock and suit locker, five staterooms, stores
+rect -24, 5, -18, 11
+label -24.0, 7.0, -18.0, 9.0, Airlock
+door -22.5, 11, -19.5, 11
+rect -18, 5, -15, 11
+label -18.0, 6.8, -15.0, 9.2, 9
+door -17.25, 11, -15.75, 11
+rect -15, 5, -12, 11
+label -15.0, 6.8, -12.0, 9.2, 10
+door -14.25, 11, -12.75, 11
+rect -12, 5, -9, 11
+label -12.0, 6.8, -9.0, 9.2, 11
+door -11.25, 11, -9.75, 11
+rect -9, 5, -6, 11
+label -9.0, 6.8, -6.0, 9.2, 12
+door -8.25, 11, -6.75, 11
+rect -6, 5, -3, 11
+label -6.0, 6.8, -3.0, 9.2, 13
+door -5.25, 11, -3.75, 11
+rect -3, 5, 17, 11
+label -3.0, 6.8, 17.0, 9.2, Stores and workshop
+door 2, 11, 5, 11
+# -- Middle strip, y 11 to 17: galley, ladder, cargo hatch, ladder, common area
+rect -24, 11, -17, 17
+label -24.0, 12.8, -17.0, 15.2, Galley
+rect -17, 12, -14, 16
+label -17.0, 13.2, -14.0, 14.8, Ladder
+rect -14, 11, -2, 17
+label -14.0, 12.8, -2.0, 15.2, Cargo hatch
+label -14, 12.1, -2, 13.9, Winch gantry above
+wall -14, 12, -2, 12, 0.08 #1e4a3d
+wall -14, 16, -2, 16, 0.08 #1e4a3d
+rect -2, 12, 1, 16
+label -2.0, 13.2, 1.0, 14.8, Ladder
+rect 1, 11, 17, 17
+label 1.0, 12.8, 17.0, 15.2, Common area
+
+# ====== DECK B, engineering, hold and drone bay (centre line y -14) ======
+# -- Engineering aft
+rect -24, -23, -14, -5
+label -24.0, -7.2, -14.0, -4.8, Engineering
+rect -23, -21, -18, -17
+label -23.0, -19.8, -18.0, -18.2, J-drive
+rect -23, -13, -18, -9
+label -23.0, -11.7, -18.0, -10.3, Power plant
+# -- Fuel tanks flanking the hold
+rect -14, -9, 12, -5
+label -14.0, -8.2, 12.0, -5.8, Fuel
+rect -14, -23, 12, -19
+label -14.0, -22.2, 12.0, -19.8, Fuel
+# -- Cargo hold, winch-fed through the dorsal hatch above
+rect -14, -19, 4, -9
+label -14.0, -15.2, 4.0, -12.8, Cargo hold
+label -14, -17.4, 4, -15.6, Dorsal winch gear feeds here
+# -- The small drone bay, open to the underside
+rect 4, -19, 12, -9
+label 4.0, -11.7, 12.0, -9.3, Drone bay
+label 4, -13.3, 12, -11.7, Open to underside
+@component drone
+  oval -0.8, -0.8, 0.8, 0.8
+@end
+place drone, 6, -17.5, 1, 0
+place drone, 10, -17.5, 1, 0
+place drone, 6, -15, 1, 0
+place drone, 10, -15, 1, 0
+# -- Forward stores in the bow
+rect 12, -23, 17, -5
+label 12.0, -15.0, 17.0, -13.0, Fwd
+semicircle 8, -23, 26, -5, left noflatwall
+label 17.5, -15.0, 26, -13.0, Stores
+wall 17, -23, 17, -5, 0.22
+# -- Ladders and doors
+rect -17, -16, -14, -12
+label -17.0, -14.8, -14.0, -13.2, Ladder
+door -14, -15, -14, -13
+door -14, -8.5, -14, -5.5
+door 4, -15, 4, -13
+# -- M-drive bells at the stern, outside the hull
+rect -26, -19.5, -24, -17.5
+rect -26, -15.5, -24, -13.5
+rect -26, -11.5, -24, -9.5
+# -- Reinforced landing legs, four pods outside the hull
+oval -21, -3.7, -17, -1.3
+oval 6, -3.7, 10, -1.3
+oval -21, -26.7, -17, -24.3
+oval 6, -26.7, 10, -24.3
+label -24, -29.4, 12, -27.6, Reinforced landing legs, four, for rough-field work
+
+# -- LEGEND
+label -33, -34.2, 33, -31.8, Deck A (upper, y 5 to 23) and Deck B (lower, y -23 to -5). Bow east. Numbers 1 to 13 are staterooms.
+label -33, -37.7, 33, -35.3, Ladders join the decks. The cargo hatch on Deck A opens down into the hold. Uplink implants: section 5.1.
+label -33, -41.2, 33, -38.8, The senior crew are Devereux-Sato, Voskuijlen and Oyelaran (Chapter 4). Incident aboard: Chapter 6, section 6.6.

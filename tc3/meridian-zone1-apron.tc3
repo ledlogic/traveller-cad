@@ -1,0 +1,130 @@
+title Meridian Concourse: Zone One, The Flyer Graveyard (Surface and Airfield Level)
+units m
+world -90, -64, 90, 50
+grid 3
+wallwidth 0.5
+wallcolor #6b3a1e
+componentthickness 0.15
+
+# Zone One, Chapter 7 section 7.2. North is up. Scale: grid 3 m, the apron floor is 160 m by 72 m.
+# Layout is HOMEBREW. Chapter 7 fixes only these things: the sinkhole drops onto the old apron and hangar rows, a wrecked flyer field with a Heliarch gunship,
+# a dust-choked cargo ramp down to Zone Two, a dead maintenance terminal that answers IDENTIFY, and daylight that fades more than fifty metres in.
+# Distances, hangar counts and wreck positions are chosen here.
+
+# -- ROCK WALLS (solid)
+hatch -88, 36, 88, 48, 45, 1.5
+hatch -88, -48, 88, -36, 45, 1.5
+hatch -88, -36, -80, 36, 45, 1.5
+hatch 80, -36, 88, 36, 45, 1.5
+
+# -- APRON FLOOR
+rect -80, -36, 80, 36
+
+# -- HANGAR ROWS, five bays north and five south, each 20 m wide
+rect -26, 17, -6, 36
+label -26.0, 31.2, -6.0, 34.8, Hangar N1
+door -19, 17, -13, 17
+rect -26, -36, -6, -17
+label -26.0, -34.8, -6.0, -31.2, Hangar S1
+door -19, -17, -13, -17
+rect -6, 17, 14, 36
+label -6.0, 31.2, 14.0, 34.8, Hangar N2
+door 1, 17, 7, 17
+rect -6, -36, 14, -17
+label -6.0, -34.8, 14.0, -31.2, Hangar S2
+door 1, -17, 7, -17
+rect 14, 17, 34, 36
+label 14.0, 31.2, 34.0, 34.8, Hangar N3
+door 21, 17, 27, 17
+rect 14, -36, 34, -17
+label 14.0, -34.8, 34.0, -31.2, Hangar S3
+door 21, -17, 27, -17
+rect 34, 17, 54, 36
+label 34.0, 31.2, 54.0, 34.8, Hangar N4
+door 41, 17, 47, 17
+rect 34, -36, 54, -17
+label 34.0, -34.8, 54.0, -31.2, Hangar S4
+door 41, -17, 47, -17
+rect 54, 17, 74, 36
+label 54.0, 31.2, 74.0, 34.8, Hangar N5
+door 61, 17, 67, 17
+rect 54, -36, 74, -17
+label 54.0, -34.8, 74.0, -31.2, Hangar S5
+door 61, -17, 67, -17
+
+# -- THE SINKHOLE, west end of the apron
+oval -64, -20, -26, 20 nowall
+oval -58, -14, -32, 14
+label -58.0, -2.25, -32.0, 2.25, Sinkhole
+label -62, -24.2, -28, -21.8, Daylight enters here from the surface
+
+# -- DAYLIGHT LIMIT, fifty metres from the sinkhole edge
+wall 18, -17, 18, 17, 0.4 #c08800
+
+# -- COMPONENTS: wrecked flyers, the gunship, the terminal and shell-squatter nests
+@component flyer
+  oval -6, -1.5, 6, 1.5
+  rect -1.5, -7, 1.5, 7
+  rect -6, -4, -4.5, 4
+@end
+@component gunship
+  oval -9, -2.5, 9, 2.5
+  rect -2, -6, 2, 6
+  rect -9, -3.5, -7.5, 3.5
+  rect 3, -1, 8, 1
+@end
+@component terminal
+  rect -1.2, -1.2, 1.2, 1.2
+  wall -1.2, -1.2, 1.2, 1.2
+  wall -1.2, 1.2, 1.2, -1.2
+@end
+@component nest
+  oval -1.5, -1.5, 1.5, 1.5
+  wall -1.5, 0, 1.5, 0
+  wall 0, -1.5, 0, 1.5
+@end
+
+# -- Wrecks on the open apron, north row
+place flyer, -20, 11, 1, 20
+place flyer, -4, 11, 1, 75
+place flyer, 12, 11, 1, 140
+place flyer, 30, 11, 1, 15
+place flyer, 46, 11, 1, 260
+# -- Wrecks on the open apron, south row
+place flyer, -14, -11, 1, 200
+place flyer, 2, -11, 1, 330
+place flyer, 46, -11, 1, 95
+# -- Wrecks inside the hangars
+place flyer, -16, 24, 0.8, 90
+place flyer, 24, 24, 0.8, 270
+place flyer, 44, 24, 0.8, 90
+place flyer, 4, -24, 0.8, 270
+place flyer, 64, -24, 0.8, 90
+# -- The Heliarch security gunship, flight recorder set piece
+place gunship, 22, -4, 1.1, 175
+label 8, -14.5, 38, -11.899999999999999, Heliarch gunship, flight recorder
+
+# -- Shell-squatter nests (Appendix C)
+place nest, -4, 11, 1.4, 0
+place nest, 46, 11, 1.4, 0
+place nest, -14, -11, 1.4, 0
+place nest, 46, -11, 1.4, 0
+place nest, -16, 24, 1.4, 0
+place nest, 44, 24, 1.4, 0
+place nest, 64, -24, 1.4, 0
+
+# -- First contact: the dormant maintenance terminal that answers IDENTIFY
+place terminal, -22, -12, 1.4, 0
+label -38, -17.1, -8, -14.5, Maintenance terminal, IDENTIFY
+
+# -- THE CARGO RAMP, east end, down to Zone Two
+rect 64, -9, 88, 9
+label 64, 1.0, 80, 4.0, Cargo ramp
+label 64, -3.8, 80, -1.2, Down to Zone Two
+hatch 68, -9, 86, -4.5, 90, 1.5, #aa8866
+hatch 68, 4.5, 86, 9, 90, 1.5, #aa8866
+
+# -- LEGEND
+label -80, -53.5, 80, -50.5, Crossed ovals are shell-squatter nests. Gold line is where daylight fades, 50 m from the sinkhole edge. Hangars N1 to N5 and S1 to S5 open on the apron.
+label -80, -57.5, 80, -54.5, Thin air, vacc suits required. This level was never pressurised. Valley fever risk is highest here (section 7.4).
+label -80, -61.5, 80, -58.5, Wreck positions are a suggestion, shift them as the story needs.

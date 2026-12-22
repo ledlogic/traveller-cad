@@ -9,26 +9,26 @@
     {
       "id": "submarine",
       "file": "tc3/submarine.tc3",
-      "title": "Instellarms 'Shield' Submarine \u2014 Deck Plan",
+      "title": "Instellarms 'Shield' Submarine — Deck Plan",
       "description": "Pressure hull with bow and stern domes, bulkhead door, and crew chairs."
     },
     {
       "id": "tower",
       "file": "tc3/tower.tc3",
-      "title": "Station Tower \u2014 Level 3",
-      "description": "Modular space station tower level \u2014 offices, conference room, observation deck."
+      "title": "Station Tower — Level 3",
+      "description": "Modular space station tower level — offices, conference room, observation deck."
     },
     {
       "id": "venue",
       "file": "tc3/venue.tc3",
       "title": "Venue",
-      "description": "Session 10 \u2014 All That Glitters venue map. Profunda Beehive, Enceladus."
+      "description": "Session 10 — All That Glitters venue map. Profunda Beehive, Enceladus."
     },
     {
       "id": "hatch-demo",
       "file": "tc3/hatch-demo.tc3",
       "title": "Hatch Fill Demo",
-      "description": "Demonstrates hatch: command \u2014 solid walls, restricted zones, crosshatch, partitions."
+      "description": "Demonstrates hatch: command — solid walls, restricted zones, crosshatch, partitions."
     },
     {
       "id": "pi-building-sub",
@@ -137,6 +137,48 @@
       "file": "tc3/glasshouse-station.tc3",
       "title": "Glasshouse Station, Schaut",
       "description": "Novem portus spatiales, Act Three: admin dome, hab block, fuel shed with the charges cage, landing apron with the Annotated and the Marginalia, crawler track to the survey tower."
+    },
+    {
+      "id": "meridian-zone1-apron",
+      "file": "tc3/meridian-zone1-apron.tc3",
+      "title": "Meridian Concourse: Zone One, The Flyer Graveyard",
+      "description": "Surface and airfield level. Sinkhole, wreck field, hangar rows, cargo ramp."
+    },
+    {
+      "id": "meridian-zone2-concourse",
+      "file": "tc3/meridian-zone2-concourse.tc3",
+      "title": "Meridian Concourse: Zone Two, The Arbitration Concourse",
+      "description": "Mid level bazaar, Arbitration Floor atrium, pressure sections P1 to P5."
+    },
+    {
+      "id": "meridian-zone3-infrastructure",
+      "file": "tc3/meridian-zone3-infrastructure.tc3",
+      "title": "Meridian Concourse: Zone Three, The Infrastructure Deck",
+      "description": "ARBITER and COUNTERSIGN cores, collapsed corridor, lab annex, fission generator room."
+    },
+    {
+      "id": "meridian-section",
+      "file": "tc3/meridian-section.tc3",
+      "title": "Meridian Concourse: Section, The Three Levels Stacked",
+      "description": "Side view of the three levels."
+    },
+    {
+      "id": "meridian-sedimental-value",
+      "file": "tc3/meridian-sedimental-value.tc3",
+      "title": "Sedimental Value: Modified Far Trader",
+      "description": "Two-deck plan of the 200-ton charter ship."
+    },
+    {
+      "id": "meridian-halcourt-apron",
+      "file": "tc3/meridian-halcourt-apron.tc3",
+      "title": "Halcourt Downport: The Apron",
+      "description": "Mixed Imperial and Confederation berths."
+    },
+    {
+      "id": "meridian-dropship-locker",
+      "file": "tc3/meridian-dropship-locker.tc3",
+      "title": "Dropship Wreck and Equipment Locker",
+      "description": "Confederation dropship and the six-compartment locker."
     }
   ]
 }

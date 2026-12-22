@@ -1,0 +1,90 @@
+title Halcourt Downport: The Apron, a Mixed Field (Imperial and Confederation hulls)
+units m
+world -92, -60, 92, 46
+grid 3
+wallwidth 0.4
+wallcolor #3a3a6e
+componentthickness 0.1
+
+# Chapter 6 section 6.2, the apron table. Halcourt is a class B starport under a dome, 340 km from the sinkhole.
+# Layout is HOMEBREW. The chapter fixes the six marked berths (3, 5, 7, 9, 11, 14) and what is on them. The rest of the field is chosen here.
+# Berth 12 holds the expedition's own ship, Sedimental Value. The chapter does not give its berth, so that is a placement made here.
+
+# -- DOME WALL
+rect -86, -34, 86, 34
+label -60, 34.9, 60, 38.1, Halcourt downport dome, class B starport
+# -- West block: terminal, Registry desk, bonded locker
+rect -84, 0, -72, 32
+label -84.0, 14.9, -72.0, 17.1, Terminal and Registry desk
+rect -84, -32, -72, 0
+label -84.0, -17.2, -72.0, -14.8, Bonded locker
+# -- East block: refinery and shipyard (starport B, refined fuel and a shipyard)
+rect 72, 0, 84, 32
+label 72.0, 14.8, 84.0, 17.2, Refined fuel
+rect 72, -32, 84, 0
+label 72.0, -17.1, 84.0, -14.9, Shipyard and repair
+# -- Taxi lane
+label -66, -1.2, 66, 1.2, Taxi lane
+
+# -- BERTHS 1 to 7 north (west to east), 8 to 14 south (west to east)
+rect -69, 4, -51, 30
+label -69.0, 27.0, -51.0, 30.0, 1
+rect -49, 4, -31, 30
+label -49.0, 27.0, -31.0, 30.0, 2
+rect -29, 4, -11, 30
+label -29.0, 27.0, -11.0, 30.0, 3
+oval -26.0, 4.5, -14.0, 26.5
+label -29, 17.3, -11, 19.7, Patient Margin
+label -29, 14.45, -11, 16.55, O-2236-0418
+label -29, 11.45, -11, 13.55, Imperial
+rect -9, 4, 9, 30
+label -9.0, 27.0, 9.0, 30.0, 4
+rect 11, 4, 29, 30
+label 11.0, 27.0, 29.0, 30.0, 5
+oval 14.0, 4.5, 26.0, 26.5
+label 11, 17.3, 29, 19.7, Quiet Arithmetic
+label 11, 14.45, 29, 16.55, SC-2440-1187
+label 11, 11.45, 29, 13.55, Confederation
+rect 31, 4, 49, 30
+label 31.0, 27.0, 49.0, 30.0, 6
+rect 51, 4, 69, 30
+label 51.0, 27.0, 69.0, 30.0, 7
+oval 54.0, 4.5, 66.0, 26.5
+label 51, 17.3, 69, 19.7, Last Honest Debt
+label 51, 14.45, 69, 16.55, O-1834-2290
+label 51, 11.45, 69, 13.55, Imperial
+rect -69, -30, -51, -4
+label -69.0, -30.0, -51.0, -27.0, 8
+rect -49, -30, -31, -4
+label -49.0, -30.0, -31.0, -27.0, 9
+oval -44.5, -23.5, -35.5, -7.5
+label -49, -13.7, -31, -11.3, Ginger Hollow
+label -49, -16.55, -31, -14.45, IISS-Y-0442
+label -49, -19.55, -31, -17.45, Imperial, Scout
+rect -29, -30, -11, -4
+label -29.0, -30.0, -11.0, -27.0, 10
+rect -9, -30, 9, -4
+label -9.0, -30.0, 9.0, -27.0, 11
+oval -7.0, -26.5, 7.0, -4.5
+label -9, -13.7, 9, -11.3, Pale Meridian
+label -9, -16.55, 9, -14.45, SC-1834-5509
+label -9, -19.55, 9, -17.45, Confederation
+rect 11, -30, 29, -4
+label 11.0, -30.0, 29.0, -27.0, 12
+oval 14.0, -26.5, 26.0, -4.5
+label 11, -13.7, 29, -11.3, Sedimental Value
+label 11, -16.55, 29, -14.45, Chartered, Halcourt
+label 11, -19.55, 29, -17.45, Expedition ship
+rect 31, -30, 49, -4
+label 31.0, -30.0, 49.0, -27.0, 13
+rect 51, -30, 69, -4
+label 51.0, -30.0, 69.0, -27.0, 14
+oval 56.0, -22.5, 64.0, -8.5
+label 51, -13.7, 69, -11.3, Halcourt lighter
+label 51, -16.55, 69, -14.45, PAL-0003
+label 51, -19.55, 69, -17.45, Local
+
+# -- LEGEND
+label -86, -41.2, 86, -38.8, Imperial hulls: registry stencilled on the bow beside the sunburst, subsector letter, world hex, serial. Confederation hulls: prefix SC, world hex, serial, beside a sun-and-Earth roundel.
+label -86, -45.2, 86, -42.8, Berth 7, Last Honest Debt, has a repainted sunburst and a number slightly off true. Berth 11, Pale Meridian, shows scraped Imperial stencilling under new paint. Berth 5 is Captain Ankrum.
+label -86, -49.2, 86, -46.8, Admin or Recon, Average (8+), DM+2 for Rurik, Draeger, Alcala and Vidkun, reads the pattern. The Registry takes berth fees from every flag.

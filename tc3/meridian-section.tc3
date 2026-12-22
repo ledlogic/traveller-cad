@@ -1,0 +1,67 @@
+title Meridian Concourse: Section, The Three Levels Stacked (side view, not to plan scale)
+units m
+world -90, -70, 90, 12
+grid 3
+wallwidth 0.45
+wallcolor #4a3a1e
+componentthickness 0.15
+
+# Schematic cutaway, looking north. Horizontal scale matches the plans (x runs west to east, the same as the Zone maps).
+# Vertical scale is the same 1 grid square = 3 m. Depths are HOMEBREW, chosen to fit the three levels described in Chapter 7.
+# Plateau surface at y 0. Zone One floor at y -14. Zone Two bazaar floor at y -40, with two shopfront tiers above it. Zone Three floor at y -54.
+
+# -- SURFACE SLAB AND ROCK
+hatch -88, -70, 88, -56, 45, 1.5
+hatch -88, -16, -82, -56, 45, 1.5
+hatch 82, -16, 88, -56, 45, 1.5
+# -- Zone One roof slab with the sinkhole gap at x -58 to -32 (the slab is hatched either side of it)
+hatch -82, -4, -58, 0, 45, 1.0
+hatch -32, -4, 82, 0, 45, 1.0
+# -- Slab between Zone One and Zone Two, y -16 to -14, with the cargo ramp opening at the east end
+hatch -82, -16, 64, -14, 45, 0.8
+# -- Slab between Zone Two and Zone Three, y -42 to -40, with the service core opening at x -6 to 6
+hatch -82, -42, -6, -40, 45, 0.8
+hatch 6, -42, 82, -40, 45, 0.8
+# -- Floor slab under Zone Three
+hatch -82, -56, 82, -54, 45, 0.8
+
+# -- ZONE ONE, the open apron, y -14 to -4
+rect -82, -14, 82, -4
+label -30, -10.5, 60, -7.5, Zone One, flyer graveyard and hangar rows
+# -- Sinkhole shaft, open to the sky, with a rubble cone at the foot
+rect -58, -14, -32, 0
+label -58.0, -8.5, -32.0, -5.5, Sinkhole
+# -- ZONE TWO, three tiers of shopfronts, y -40 to -16
+rect -82, -40, 82, -16
+wall -82, -24, -22, -24, 0.3
+wall 22, -24, 82, -24, 0.3
+wall -82, -32, -22, -32, 0.3
+wall 22, -32, 82, -32, 0.3
+label -80, -20.9, -24, -18.1, Upper shopfront tier
+label -80, -28.9, -24, -26.1, Middle shopfront tier
+label -80, -36.9, -24, -34.1, Bazaar floor, the mapped level
+label 24, -20.9, 80, -18.1, Upper shopfront tier
+label 24, -28.9, 80, -26.1, Middle shopfront tier
+label 24, -36.9, 80, -34.1, Bazaar floor, the mapped level
+# -- Arbitration Floor atrium, full height, 44 m wide
+rect -22, -40, 22, -16 nowall
+label -22.0, -29.8, 22.0, -26.2, Arbitration Floor atrium
+wall -22, -40, -22, -16, 0.3
+wall 22, -40, 22, -16, 0.3
+# -- Zone Three, the infrastructure deck, y -54 to -42
+rect -82, -54, 82, -42
+label -82, -49.5, -48, -46.5, Zone Three, ARBITER side
+label 48, -49.5, 82, -46.5, Zone Three, COUNTERSIGN side
+rect -10, -54, 10, -42 nowall
+label -10.0, -49.5, 10.0, -46.5, Hub and power
+# -- Service core and stair down, x -6 to 6
+rect -6, -42, 6, -40 nowall
+rect -4, -42, 4, -16 nowall
+# -- Cargo ramp, east end, from Zone One floor (y -14) down to the Zone Two floor (y -40)
+wall 64, -14, 78, -40, 0.9 #aa8866
+label 66, -15.8, 82, -13.2, Ramp
+# -- Geothermal taps below the deck
+label -40, -63.5, 40, -60.5, Hidden geothermal taps keep the air and the mainframes alive
+
+# -- LEGEND
+label -84, 3.5, 84, 6.5, Plateau surface above. Sinkhole at west, cargo ramp at east, stair and lift at the centre. Not to plan scale in elevation.

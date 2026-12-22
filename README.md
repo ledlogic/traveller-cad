@@ -3,7 +3,7 @@
 **A browser-based, text-command CAD tool for designing starship and submarine deck plans in the style of Traveller Starship Geomorphs 2.0.**
 
 - **Started:** 2026-07-23
-- **Current version:** v1.55
+- **Current version:** v1.56
 - **License:** Anthropic / CC BY-NC 4.0 (geomorph symbols derived from Pearce Design Studio, LLC)
 
 ---
@@ -207,6 +207,7 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.56 | 2026-12-22 | Added seven drawings for the scenario The Meridian Concourse: `meridian-zone1-apron`, `meridian-zone2-concourse`, `meridian-zone3-infrastructure`, `meridian-section`, `meridian-sedimental-value`, `meridian-halcourt-apron`, `meridian-dropship-locker` (all in `tc3/`); drawings.json updated. No code changes |
 | v1.55 | 2026-12-22 | Added `tc3/alizarin-garage.tc3` (garage ground floor: entry ramp, drive aisle, parking and service bays, fuel store, office, paint bay, cargo lift and stairs) and `tc3/alizarin-berth-roof.tc3` (rooftop berth with the Star Bird hull footprint from `star-bird-1.tc3`) for the scenario Are Old Friends Electric; both added to `json/drawings.json` |
 | v1.54 | 2026-12-22 | Removed a duplicate `⚬ Components` toolbar link in `index.html` (two identical links opened the component editor; kept the one grouped with the view toggles that opens in a new tab) |
 | v1.53 | 2026-12-22 | README accuracy pass: corrected the `rect`/`oval`/`semicircle` flag docs (rects use `noleft`/`noright`/`notop`/`nobottom`, not `...wall`; only `semicircle` uses the `...wall` spelling; `oval` has none); added `hatch`, `stairs`, and `image`/`img` to the command table with their real signatures; added a full caret (`^`) modifier reference |
