@@ -687,6 +687,8 @@ function makeUntitledScript(){
     const res = await fetch('json/drawings.json');
     const data = await res.json();
     drawings = data.drawings || [];
+    // Alphabetical by title so the dropdown order never depends on file order
+    drawings.sort((a,b) => (a.title||'').localeCompare(b.title||'', undefined, { sensitivity:'base', numeric:true }) || (a.id||'').localeCompare(b.id||''));
   } catch(e) {
     // No drawings.json — file:// or missing, just show blank doc
   }

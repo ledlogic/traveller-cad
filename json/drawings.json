@@ -1,28 +1,40 @@
 {
   "drawings": [
     {
+      "id": "alizarin-garage",
+      "file": "tc3/alizarin-garage.tc3",
+      "title": "Alizarin Garage: Ground Floor",
+      "description": "Are Old Friends Electric. The garage beneath Terminal Leave's rooftop berth: entry ramp, drive aisle, parking bays, service bay, fuel store, office, paint bay, cargo lift and stairs to the roof."
+    },
+    {
+      "id": "alizarin-berth-roof",
+      "file": "tc3/alizarin-berth-roof.tc3",
+      "title": "Alizarin Garage: Rooftop Berth",
+      "description": "Are Old Friends Electric. The reinforced rooftop platform with Terminal Leave's hull footprint, lift and stair heads, fuel riser and power."
+    },
+    {
       "id": "component-gallery",
       "file": "tc3/component-gallery.tc3",
       "title": "Component Gallery",
       "description": "All built-in furniture & fixture components (geomorphs-style legend)."
     },
     {
-      "id": "submarine",
-      "file": "tc3/submarine.tc3",
-      "title": "Instellarms 'Shield' Submarine — Deck Plan",
-      "description": "Pressure hull with bow and stern domes, bulkhead door, and crew chairs."
-    },
-    {
-      "id": "tower",
-      "file": "tc3/tower.tc3",
-      "title": "Station Tower — Level 3",
-      "description": "Modular space station tower level — offices, conference room, observation deck."
+      "id": "meridian-dropship-locker",
+      "file": "tc3/meridian-dropship-locker.tc3",
+      "title": "Edge of the Exclusion Zone: The Dropship Wreck and Its Locker",
+      "description": "Confederation dropship and the six-compartment locker."
     },
     {
       "id": "venue",
       "file": "tc3/venue.tc3",
-      "title": "Venue",
+      "title": "Eol10 All That Glitters: Venue",
       "description": "Session 10 — All That Glitters venue map. Profunda Beehive, Enceladus."
+    },
+    {
+      "id": "meridian-halcourt-apron",
+      "file": "tc3/meridian-halcourt-apron.tc3",
+      "title": "Halcourt Downport: The Apron, a Mixed Field (Imperial and Confederation Hulls)",
+      "description": "Mixed Imperial and Confederation berths."
     },
     {
       "id": "hatch-demo",
@@ -31,52 +43,100 @@
       "description": "Demonstrates hatch: command — solid walls, restricted zones, crosshatch, partitions."
     },
     {
-      "id": "pi-building-sub",
-      "file": "tc3/pi-building-sub.tc3",
-      "title": "The Pi Building - Subfloor",
-      "description": ""
+      "id": "submarine",
+      "file": "tc3/submarine.tc3",
+      "title": "Instellarms 'Shield' Submarine: Deck Plan",
+      "description": "Pressure hull with bow and stern domes, bulkhead door, and crew chairs."
     },
     {
-      "id": "pi-building-0",
-      "file": "tc3/pi-building-0.tc3",
-      "title": "The Pi Building - Ground",
-      "description": ""
+      "id": "meridian-section",
+      "file": "tc3/meridian-section.tc3",
+      "title": "Meridian Concourse: Section, The Three Levels Stacked (Side View, Not to Plan Scale)",
+      "description": "Side view of the three levels."
     },
     {
-      "id": "pi-building-1",
-      "file": "tc3/pi-building-1.tc3",
-      "title": "The Pi Building - First",
-      "description": ""
+      "id": "meridian-zone1-apron",
+      "file": "tc3/meridian-zone1-apron.tc3",
+      "title": "Meridian Concourse: Zone 1, The Flyer Graveyard (Surface and Airfield Level)",
+      "description": "Surface and airfield level. Sinkhole, wreck field, hangar rows, cargo ramp."
     },
     {
-      "id": "pi-building-2",
-      "file": "tc3/pi-building-2.tc3",
-      "title": "The Pi Building - Second",
-      "description": "General staff offices and meeting rooms. Low-priority floor for a fast team pass-through."
+      "id": "meridian-zone2-concourse",
+      "file": "tc3/meridian-zone2-concourse.tc3",
+      "title": "Meridian Concourse: Zone 2, The Arbitration Concourse (Mid Level and Bazaar)",
+      "description": "Mid level bazaar, Arbitration Floor atrium, pressure sections P1 to P5."
     },
     {
-      "id": "pi-building-3",
-      "file": "tc3/pi-building-3.tc3",
-      "title": "The Pi Building - Third",
-      "description": "Harbor Operations & Deterrent Control. The bay-facing display wall runs the full south face. This is where the sonic deterrent buoy controls live (Appendix G) -- and where the team can see on the display that the system is dark."
+      "id": "meridian-zone3-infrastructure",
+      "file": "tc3/meridian-zone3-infrastructure.tc3",
+      "title": "Meridian Concourse: Zone 3, The Infrastructure Deck (Lower Level and Mainframes)",
+      "description": "ARBITER and COUNTERSIGN cores, collapsed corridor, lab annex, fission generator room."
     },
     {
-      "id": "pi-building-4",
-      "file": "tc3/pi-building-4.tc3",
-      "title": "The Pi Building - Fourth",
-      "description": "Security ready room, armory, ISS liaison office, and bay-facing surveillance/comms room. Light garrison presence, not the main defense."
+      "id": "no-contact-soft-landing",
+      "file": "tc3/no-contact-soft-landing.tc3",
+      "title": "No Contact: Courier-Sloop Soft Landing (100 dTon)",
+      "description": "Cockpit, airlock hatch, four-cot hold, the locker with two empty cradles and engineering (Chapter 5, section 5.5)."
     },
     {
-      "id": "pi-building-5",
-      "file": "tc3/pi-building-5.tc3",
-      "title": "The Pi Building - Fifth",
-      "description": "Governor Krein's barricade command post. His hardened comm suite and authorization codex vault (Appendix A) are here. Bay-side observation gallery gives the top floor its view."
+      "id": "no-contact-feed-terminal",
+      "file": "tc3/no-contact-feed-terminal.tc3",
+      "title": "No Contact: Feed Line Terminal (Area 8)",
+      "description": "Truck docks, the manifest office with the stamp, the pump house, slurry tanks, the rail spur and the gate check (Chapter 2, section 2.29, Area 8)."
     },
     {
-      "id": "pi-building-6",
-      "file": "tc3/pi-building-6.tc3",
-      "title": "The Pi Building - Sixth",
-      "description": "Roof."
+      "id": "no-contact-maintenance-yard",
+      "file": "tc3/no-contact-maintenance-yard.tc3",
+      "title": "No Contact: Maintenance Yard and Mole Shed (Area 9)",
+      "description": "Two-bay mole shed with Maggie and Lazarus, the workshop, parts store, Gus Teller's office and the fuel store (Chapter 2, section 2.29, Area 9; Chapter 5, section 5.4)."
+    },
+    {
+      "id": "no-contact-motel",
+      "file": "tc3/no-contact-motel.tc3",
+      "title": "No Contact: Motel Yermo and Grounds",
+      "description": "Office, lobby, Rooms 1 to 4, rear corridor, the restaurant across the lot, the covered walkway, the gravel lot and the cabins (Chapter 2, sections 2.11 to 2.14)."
+    },
+    {
+      "id": "no-contact-tower-basement",
+      "file": "tc3/no-contact-tower-basement.tc3",
+      "title": "No Contact: Overlook Tower, Basement Incident Room (Area 7)",
+      "description": "Incident Room, holding cells, interview room and the evidence cage that holds the four key fobs (Chapter 2, section 2.29; Chapter 5, section 5.6)."
+    },
+    {
+      "id": "no-contact-ranger-tower",
+      "file": "tc3/no-contact-ranger-tower.tc3",
+      "title": "No Contact: Overlook Tower, Ground Floor (Area 7)",
+      "description": "Ranger duty room, Quill's office, the hardened Ranger Armoury, the stairs down and up, and the radio mast (Chapter 2, section 2.29, Area 7)."
+    },
+    {
+      "id": "no-contact-reserve-gate",
+      "file": "tc3/no-contact-reserve-gate.tc3",
+      "title": "No Contact: Reserve Gate and Visitor Centre (Area 1)",
+      "description": "Tin-roofed hall, sign-in counter, form racks, Pruitt's office, the barrier and the fence line (Chapter 2, section 2.29, Area 1)."
+    },
+    {
+      "id": "no-contact-orchard",
+      "file": "tc3/no-contact-orchard.tc3",
+      "title": "No Contact: The Orchard (Area 13)",
+      "description": "The Egg-bloom grove, the pickup's staked-out camp and the captives inside the open blooms (Chapter 2, section 2.29, Area 13)."
+    },
+    {
+      "id": "no-contact-terrace",
+      "file": "tc3/no-contact-terrace.tc3",
+      "title": "No Contact: The Terrace (Area 12)",
+      "description": "The collapsed shelf above the Sink: sinkholes, the two surviving tunnels and the drop to Area 14 (Chapter 2, section 2.29, Area 12)."
+    },
+    {
+      "id": "glasshouse-station",
+      "file": "tc3/glasshouse-station.tc3",
+      "title": "Novem portus spatiales: Glasshouse Station",
+      "description": "Act Three on Schaut: admin dome, hab block, fuel shed with the charges cage, landing apron with the Annotated and the Marginalia, crawler track to the survey tower."
+    },
+    {
+      "id": "schaut-survey-tower",
+      "file": "tc3/schaut-survey-tower.tc3",
+      "title": "Novem portus spatiales: Survey Tower, First Landing (1090)",
+      "description": "Act Three on Schaut: outer room, antenna room with the nine-slot bench, the sealed room IX, airlock and crawler track."
     },
     {
       "id": "parkside-annex-1",
@@ -103,136 +163,76 @@
       "description": "Are Old Friends Electric. Close-up of the vault vestibule and the sealed containment equipment locker: three racks of three stun and ion weapons, the vault door and the vault interior stub."
     },
     {
-      "id": "alizarin-garage",
-      "file": "tc3/alizarin-garage.tc3",
-      "title": "Alizarin Garage: Ground Floor",
-      "description": "Are Old Friends Electric. The garage beneath Terminal Leave's rooftop berth: entry ramp, drive aisle, parking bays, service bay, fuel store, office, paint bay, cargo lift and stairs to the roof."
-    },
-    {
-      "id": "alizarin-berth-roof",
-      "file": "tc3/alizarin-berth-roof.tc3",
-      "title": "Alizarin Garage: Rooftop Berth",
-      "description": "Are Old Friends Electric. The reinforced rooftop platform with Terminal Leave's hull footprint, lift and stair heads, fuel riser and power."
-    },
-    {
       "id": "polyroom-demo",
       "file": "tc3/polyroom-demo.tc3",
       "title": "Polyroom Demo",
       "description": "Demonstrates polyroom ... endpolyroom: L-shaped room, hexagon, and a room with a pillar hole, gridded on the world grid beside a plain rect."
     },
     {
-      "id": "star-bird-1",
-      "file": "tc3/star-bird-1.tc3",
-      "title": "Star Bird Upper Deck Plan",
-      "description": ""
-    },
-    {
-      "id": "schaut-survey-tower",
-      "file": "tc3/schaut-survey-tower.tc3",
-      "title": "Survey Tower, Schaut (first landing, 1090)",
-      "description": "Novem portus spatiales, Act Three: outer room, antenna room with the nine-slot bench, the sealed room IX, airlock and crawler track."
-    },
-    {
-      "id": "glasshouse-station",
-      "file": "tc3/glasshouse-station.tc3",
-      "title": "Glasshouse Station, Schaut",
-      "description": "Novem portus spatiales, Act Three: admin dome, hab block, fuel shed with the charges cage, landing apron with the Annotated and the Marginalia, crawler track to the survey tower."
-    },
-    {
-      "id": "meridian-zone1-apron",
-      "file": "tc3/meridian-zone1-apron.tc3",
-      "title": "Meridian Concourse: Zone One, The Flyer Graveyard",
-      "description": "Surface and airfield level. Sinkhole, wreck field, hangar rows, cargo ramp."
-    },
-    {
-      "id": "meridian-zone2-concourse",
-      "file": "tc3/meridian-zone2-concourse.tc3",
-      "title": "Meridian Concourse: Zone Two, The Arbitration Concourse",
-      "description": "Mid level bazaar, Arbitration Floor atrium, pressure sections P1 to P5."
-    },
-    {
-      "id": "meridian-zone3-infrastructure",
-      "file": "tc3/meridian-zone3-infrastructure.tc3",
-      "title": "Meridian Concourse: Zone Three, The Infrastructure Deck",
-      "description": "ARBITER and COUNTERSIGN cores, collapsed corridor, lab annex, fission generator room."
-    },
-    {
-      "id": "meridian-section",
-      "file": "tc3/meridian-section.tc3",
-      "title": "Meridian Concourse: Section, The Three Levels Stacked",
-      "description": "Side view of the three levels."
-    },
-    {
       "id": "meridian-sedimental-value",
       "file": "tc3/meridian-sedimental-value.tc3",
-      "title": "Sedimental Value: Modified Far Trader",
+      "title": "Sedimental Value: Modified Far Trader, 200 tons, TL12 (Deck Plan)",
       "description": "Two-deck plan of the 200-ton charter ship."
     },
     {
-      "id": "meridian-halcourt-apron",
-      "file": "tc3/meridian-halcourt-apron.tc3",
-      "title": "Halcourt Downport: The Apron",
-      "description": "Mixed Imperial and Confederation berths."
+      "id": "star-bird-1",
+      "file": "tc3/star-bird-1.tc3",
+      "title": "Star Bird: Upper Deck Plan",
+      "description": ""
     },
     {
-      "id": "meridian-dropship-locker",
-      "file": "tc3/meridian-dropship-locker.tc3",
-      "title": "Dropship Wreck and Equipment Locker",
-      "description": "Confederation dropship and the six-compartment locker."
+      "id": "tower",
+      "file": "tc3/tower.tc3",
+      "title": "Station Tower: Level 3",
+      "description": "Modular space station tower level — offices, conference room, observation deck."
     },
     {
-      "id": "no-contact-motel",
-      "file": "tc3/no-contact-motel.tc3",
-      "title": "No Contact: Motel Yermo and Grounds",
-      "description": "Office, lobby, Rooms 1 to 4, rear corridor, the restaurant across the lot, the covered walkway, the gravel lot and the cabins (Chapter 2, sections 2.11 to 2.14)."
+      "id": "pi-building-sub",
+      "file": "tc3/pi-building-sub.tc3",
+      "title": "The Pi Building: Basement (Subfloor)",
+      "description": ""
     },
     {
-      "id": "no-contact-reserve-gate",
-      "file": "tc3/no-contact-reserve-gate.tc3",
-      "title": "No Contact: Reserve Gate and Visitor Centre (Area 1)",
-      "description": "Tin-roofed hall, sign-in counter, form racks, Pruitt's office, the barrier and the fence line (Chapter 2, section 2.29, Area 1)."
+      "id": "pi-building-0",
+      "file": "tc3/pi-building-0.tc3",
+      "title": "The Pi Building: Floor 0 (Ground)",
+      "description": ""
     },
     {
-      "id": "no-contact-ranger-tower",
-      "file": "tc3/no-contact-ranger-tower.tc3",
-      "title": "No Contact: Overlook Tower, Ground Floor (Area 7)",
-      "description": "Ranger duty room, Quill's office, the hardened Ranger Armoury, the stairs down and up, and the radio mast (Chapter 2, section 2.29, Area 7)."
+      "id": "pi-building-1",
+      "file": "tc3/pi-building-1.tc3",
+      "title": "The Pi Building: Floor 1 (First)",
+      "description": ""
     },
     {
-      "id": "no-contact-tower-basement",
-      "file": "tc3/no-contact-tower-basement.tc3",
-      "title": "No Contact: Overlook Tower, Basement Incident Room (Area 7)",
-      "description": "Incident Room, holding cells, interview room and the evidence cage that holds the four key fobs (Chapter 2, section 2.29; Chapter 5, section 5.6)."
+      "id": "pi-building-2",
+      "file": "tc3/pi-building-2.tc3",
+      "title": "The Pi Building: Floor 2 (Second)",
+      "description": "General staff offices and meeting rooms. Low-priority floor for a fast team pass-through."
     },
     {
-      "id": "no-contact-feed-terminal",
-      "file": "tc3/no-contact-feed-terminal.tc3",
-      "title": "No Contact: Feed Line Terminal (Area 8)",
-      "description": "Truck docks, the manifest office with the stamp, the pump house, slurry tanks, the rail spur and the gate check (Chapter 2, section 2.29, Area 8)."
+      "id": "pi-building-3",
+      "file": "tc3/pi-building-3.tc3",
+      "title": "The Pi Building: Floor 3 (Third)",
+      "description": "Harbor Operations & Deterrent Control. The bay-facing display wall runs the full south face. This is where the sonic deterrent buoy controls live (Appendix G) -- and where the team can see on the display that the system is dark."
     },
     {
-      "id": "no-contact-maintenance-yard",
-      "file": "tc3/no-contact-maintenance-yard.tc3",
-      "title": "No Contact: Maintenance Yard and Mole Shed (Area 9)",
-      "description": "Two-bay mole shed with Maggie and Lazarus, the workshop, parts store, Gus Teller's office and the fuel store (Chapter 2, section 2.29, Area 9; Chapter 5, section 5.4)."
+      "id": "pi-building-4",
+      "file": "tc3/pi-building-4.tc3",
+      "title": "The Pi Building: Floor 4 (Fourth)",
+      "description": "Security ready room, armory, ISS liaison office, and bay-facing surveillance/comms room. Light garrison presence, not the main defense."
     },
     {
-      "id": "no-contact-soft-landing",
-      "file": "tc3/no-contact-soft-landing.tc3",
-      "title": "No Contact: Courier-Sloop Soft Landing (100 dTon)",
-      "description": "Cockpit, airlock hatch, four-cot hold, the locker with two empty cradles and engineering (Chapter 5, section 5.5)."
+      "id": "pi-building-5",
+      "file": "tc3/pi-building-5.tc3",
+      "title": "The Pi Building: Floor 5 (Fifth)",
+      "description": "Governor Krein's barricade command post. His hardened comm suite and authorization codex vault (Appendix A) are here. Bay-side observation gallery gives the top floor its view."
     },
     {
-      "id": "no-contact-orchard",
-      "file": "tc3/no-contact-orchard.tc3",
-      "title": "No Contact: The Orchard (Area 13)",
-      "description": "The Egg-bloom grove, the pickup's staked-out camp and the captives inside the open blooms (Chapter 2, section 2.29, Area 13)."
-    },
-    {
-      "id": "no-contact-terrace",
-      "file": "tc3/no-contact-terrace.tc3",
-      "title": "No Contact: The Terrace (Area 12)",
-      "description": "The collapsed shelf above the Sink: sinkholes, the two surviving tunnels and the drop to Area 14 (Chapter 2, section 2.29, Area 12)."
+      "id": "pi-building-6",
+      "file": "tc3/pi-building-6.tc3",
+      "title": "The Pi Building: Floor 6 (Roof)",
+      "description": "Roof."
     }
   ]
 }
