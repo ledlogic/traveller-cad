@@ -113,6 +113,18 @@
       "file": "tc3/star-bird-1.tc3",
       "title": "Star Bird Upper Deck Plan",
       "description": ""
+    },
+    {
+      "id": "schaut-survey-tower",
+      "file": "tc3/schaut-survey-tower.tc3",
+      "title": "Survey Tower, Schaut (first landing, 1090)",
+      "description": "Novem portus spatiales, Act Three: outer room, antenna room with the nine-slot bench, the sealed room IX, airlock and crawler track."
+    },
+    {
+      "id": "glasshouse-station",
+      "file": "tc3/glasshouse-station.tc3",
+      "title": "Glasshouse Station, Schaut",
+      "description": "Novem portus spatiales, Act Three: admin dome, hab block, fuel shed with the charges cage, landing apron with the Annotated and the Marginalia, crawler track to the survey tower."
     }
   ]
 }
