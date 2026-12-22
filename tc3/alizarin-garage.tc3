@@ -1,0 +1,94 @@
+title Alizarin Garage: Ground Floor
+units m
+world -36, -21, 36, 21
+grid 1.5
+wallwidth 0.3
+wallcolor #5a4a1e
+
+# The garage under Terminal Leave's rooftop berth, Alizarin commercial district.
+# Scale: 1 square = 1.5 m. Street is to the south. The roof is the next drawing.
+
+# ── FOOTPRINT
+rect -30, -15, 30, 15
+
+# ── DRIVE AISLE (east to west, the length of the building)
+rect -30, -9, 30, -1.5
+label -18, -7.2, 18, -3.3, Drive Aisle
+door -30, -6, -30, -3
+
+# ── ENTRY RAMP (from the street, south wall)
+rect -6, -15, 6, -9
+label -5, -13.5, 5, -10.5, Entry Ramp
+door -6, -15, 6, -15
+
+# ── SOUTH BLOCK
+rect -30, -15, -27, -9
+^text 1
+rect -27, -15, -24, -9
+^text 2
+rect -24, -15, -21, -9
+^text 3
+rect -21, -15, -18, -9
+^text 4
+rect -18, -15, -15, -9
+^text 5
+rect -15, -15, -12, -9
+^text 6
+rect -12, -15, -6, -9
+^text Wash Bay
+rect 6, -15, 9, -9
+^text 7
+rect 9, -15, 12, -9
+^text 8
+rect 12, -15, 18, -9
+^text Tyres
+door 14, -9, 16, -9
+
+# ── CARGO LIFT AND STAIRS TO THE ROOF (south-east, off the aisle)
+rect 18, -15, 24, -9
+^text Cargo Lift
+^text2 to roof
+door 19.5, -9, 22.5, -9
+rect 24, -15, 30, -9
+^text Stairs
+^text2 to roof
+door 25.5, -9, 28.5, -9
+
+# ── NORTH-WEST PARKING BAYS (off the aisle)
+rect -30, -1.5, -27, 4.5
+^text 9
+rect -27, -1.5, -24, 4.5
+^text 10
+rect -24, -1.5, -21, 4.5
+^text 11
+rect -21, -1.5, -18, 4.5
+^text 12
+rect -18, -1.5, -15, 4.5
+^text 13
+rect -15, -1.5, -12, 4.5
+^text 14
+
+# ── PARTS AND TYRE STORE
+rect -30, 4.5, -12, 15
+^text Parts Store
+door -12, 6, -12, 9
+
+# ── SERVICE BAY (the working heart of the garage)
+rect -12, -1.5, 12, 9
+label -10, 4.8, 10, 7.2, Service Bay
+rect -9, 0, -3, 3
+rect 3, 0, 9, 3
+door -6, -1.5, 6, -1.5
+
+# ── FUEL AND FLUIDS
+rect -12, 9, 12, 15
+^text Fuel and Fluids
+door -3, 9, 3, 9
+
+# ── OFFICE AND PAINT BAY
+rect 12, -1.5, 30, 6
+^text Office and Counter
+door 15, -1.5, 18, -1.5
+rect 12, 6, 30, 15
+^text Paint and Weld Bay
+door 18, 6, 21, 6

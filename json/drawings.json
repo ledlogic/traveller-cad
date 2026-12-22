@@ -103,6 +103,18 @@
       "description": "Are Old Friends Electric. Close-up of the vault vestibule and the sealed containment equipment locker: three racks of three stun and ion weapons, the vault door and the vault interior stub."
     },
     {
+      "id": "alizarin-garage",
+      "file": "tc3/alizarin-garage.tc3",
+      "title": "Alizarin Garage: Ground Floor",
+      "description": "Are Old Friends Electric. The garage beneath Terminal Leave's rooftop berth: entry ramp, drive aisle, parking bays, service bay, fuel store, office, paint bay, cargo lift and stairs to the roof."
+    },
+    {
+      "id": "alizarin-berth-roof",
+      "file": "tc3/alizarin-berth-roof.tc3",
+      "title": "Alizarin Garage: Rooftop Berth",
+      "description": "Are Old Friends Electric. The reinforced rooftop platform with Terminal Leave's hull footprint, lift and stair heads, fuel riser and power."
+    },
+    {
       "id": "polyroom-demo",
       "file": "tc3/polyroom-demo.tc3",
       "title": "Polyroom Demo",

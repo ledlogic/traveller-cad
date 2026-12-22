@@ -3,7 +3,7 @@
 **A browser-based, text-command CAD tool for designing starship and submarine deck plans in the style of Traveller Starship Geomorphs 2.0.**
 
 - **Started:** 2026-07-23
-- **Current version:** v1.51
+- **Current version:** v1.55
 - **License:** Anthropic / CC BY-NC 4.0 (geomorph symbols derived from Pearce Design Studio, LLC)
 
 ---
@@ -207,6 +207,7 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.55 | 2026-12-22 | Added `tc3/alizarin-garage.tc3` (garage ground floor: entry ramp, drive aisle, parking and service bays, fuel store, office, paint bay, cargo lift and stairs) and `tc3/alizarin-berth-roof.tc3` (rooftop berth with the Star Bird hull footprint from `star-bird-1.tc3`) for the scenario Are Old Friends Electric; both added to `json/drawings.json` |
 | v1.54 | 2026-12-22 | Removed a duplicate `⚬ Components` toolbar link in `index.html` (two identical links opened the component editor; kept the one grouped with the view toggles that opens in a new tab) |
 | v1.53 | 2026-12-22 | README accuracy pass: corrected the `rect`/`oval`/`semicircle` flag docs (rects use `noleft`/`noright`/`notop`/`nobottom`, not `...wall`; only `semicircle` uses the `...wall` spelling; `oval` has none); added `hatch`, `stairs`, and `image`/`img` to the command table with their real signatures; added a full caret (`^`) modifier reference |
 | v1.52 | 2026-12-21 | Added 20 built-in furniture and fixture components from the *Starship Geomorphs 2.0* symbol legend (`desk`, `bunk_beds`, `couch`, `toilet`, `sink`, `shower`, `fresher`, `low_berth`, `autodoc`, `table_round`, `pool_table`, and more); new `component-gallery` drawing; `noleft`/`noright` on `rect` now suppress the screen-left/right edge regardless of coordinate order; cache-bust bumped to v=210 |

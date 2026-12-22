@@ -1,0 +1,63 @@
+title Alizarin Garage: Rooftop Berth
+units m
+world -36, -21, 36, 21
+grid 1.5
+wallwidth 0.3
+wallcolor #5a4a1e
+
+# Reinforced rooftop platform above the garage. Terminal Leave berths here.
+# Scale: 1 square = 1.5 m. Street is to the south. Ground floor is the previous drawing.
+
+# ── ROOF SLAB (reinforced hardstand)
+rect -30, -15, 30, 15
+label -12, 11.1, 12, 13.2, Reinforced Hardstand
+
+# ── PARAPET (north, east, west; south kept clear for the lift heads)
+hatch -30, 13.5, 30, 15, 45, 1
+hatch -30, -13.5, -30, 13.5, 45, 1
+hatch 28.5, -9, 30, 13.5, 45, 1
+hatch -30, -15, -28.5, 13.5, 45, 1
+
+# ── CARGO LIFT AND STAIR HEADS (above the ground-floor core)
+rect 18, -15, 24, -9
+^text Lift Head
+rect 24, -15, 30, -9
+^text Stair Head
+door 24, -13.5, 24, -10.5
+
+# ── SERVICE FIXTURES
+rect 10.5, -13.5, 16.5, -9
+^text Fuel Riser
+rect -28.5, -13.5, -22.5, -9
+^text Power
+rect -28.5, 10.5, -24, 13.5
+^text Shed
+
+# ── LANDING LIGHTS AT THE CORNERS
+oval -28.5, 12, -27.9, 12.6
+oval 27.9, 12, 28.5, 12.6
+oval -28.5, -12.6, -27.9, -12
+oval 16.8, -12.6, 17.4, -12
+
+# ── TERMINAL LEAVE: footprint of the main hull, outlined (see star-bird-1.tc3)
+wall -24 3 -24 -3 #690000
+^opacity 0.6
+wall -24 3 -12 9 #690000
+^opacity 0.6
+wall -12 9 -7.5 9 #690000
+^opacity 0.6
+wall -7.5 9 -4.5 3 #690000
+^opacity 0.6
+wall -4.5 3 24 3 #690000
+^opacity 0.6
+wall 24 3 24 -3 #690000
+^opacity 0.6
+wall -4.5 -3 24 -3 #690000
+^opacity 0.6
+wall -7.5 -9 -4.5 -3 #690000
+^opacity 0.6
+wall -12 -9 -7.5 -9 #690000
+^opacity 0.6
+wall -24 -3 -12 -9 #690000
+^opacity 0.6
+label -4.5, -1.2, 22, 1.2, Terminal Leave
