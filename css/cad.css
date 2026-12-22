@@ -353,6 +353,9 @@
   background-position: right 8px center;
   transition: border-color .15s ease;
 }
+/* the dropdown takes the header space the title box used to have, truncating long titles */
+.headerbar > .toolbar { flex: 1 1 auto; min-width: 0; }
+#drawingSelect { flex: 1 1 0; min-width: 14em; max-width: 48em; width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #drawingSelect:hover { border-color: var(--ink-teal); color: var(--text-primary); }
 #drawingSelect option { background: var(--bg-panel); color: var(--text-primary); }
 

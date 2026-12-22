@@ -24,7 +24,6 @@ const el = {
   lineCount: document.getElementById('lineCount'),
   log: document.getElementById('log'),
   statusDot: document.getElementById('statusDot'),
-  titleDisplay: document.getElementById('titleDisplay'),
   worldStatus: document.getElementById('worldStatus'),
   scaleStatus: document.getElementById('scaleStatus'),
   hud: document.getElementById('hud'),

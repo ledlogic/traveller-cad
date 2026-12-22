@@ -79,7 +79,8 @@ function runScript(){
   currentDoc = doc;
 
   // header
-  el.titleDisplay.textContent = doc.title || 'Untitled Drawing';
+  // title shows in the browser tab (the header title box was removed in v1.62)
+  document.title = (doc.title || 'Untitled Drawing') + ' \u00b7 Starship CAD';
   docMeta.modified = new Date();
   if (!docMeta.created) docMeta.created = docMeta.modified;
 
