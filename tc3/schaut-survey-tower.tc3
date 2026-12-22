@@ -1,0 +1,88 @@
+title Survey Tower, Schaut (first landing, 1090)
+units m
+world -15, -15, 15, 9
+grid 1.5
+wallwidth 0.25
+wallcolor #1e4a3d
+
+# Novem portus spatiales, Act Three (Chapter 6, §6.3; handout F.4).
+# Three rooms in a row under a 40 m lattice mast. Schaut's air is very thin and tainted: breather masks outside.
+
+# ── COMPONENTS ─────────────────────────────────────────────────────
+@component case_small
+  rect -0.45, -0.3, 0.45, 0.3
+  wall -0.45, 0, 0.45, 0, 0.04
+@end
+
+@component folding_table
+  rect -0.9, -0.45, 0.9, 0.45
+@end
+
+@component board_slot
+  rect -0.15, -0.35, 0.15, 0.35
+@end
+
+# ── OUTER ROOM ─────────────────────────────────────────────────────
+rect -10.5, -3, -3, 4.5
+^text Outer Room
+
+place folding_table, -6.75, 2.25
+place chair_rect, -6.75, 1.35, 1, 270
+place chair_rect, -7.95, 2.25, 1, 0
+place case_small, -9.6, 3.6
+place case_small, -9.6, 2.4
+place case_small, -8.4, 3.6
+label -10.35, 1.45, -7.65, 1.95, Baltic's cases
+
+# ── AIRLOCK AND DOOR TO THE CRAWLER TRACK ──────────────────────────
+rect -9, -6, -4.5, -3
+^text Airlock
+door -7.5, -3, -6, -3
+door -7.5, -6, -6, -6
+
+# ── ANTENNA ROOM ───────────────────────────────────────────────────
+rect -3, -3, 4.5, 4.5
+^text Antenna Room
+door -3, -1.5, -3, 0
+
+# mast base and ladder (roof hatch above)
+rect -3, 3, -1.5, 4.5
+stairs -2.85, 3.15, 0, -1.65, 3.15, 0, -1.65, 4.35, 3, -2.85, 4.35, 3, 0.3
+label -3, 2.2, 0.3, 2.8, Mast, ladder up
+
+# the bench: nine board slots, I to IX
+rect -0.75, 3.3, 3, 4.5
+place board_slot, -0.45, 3.9
+place board_slot, -0.03, 3.9
+place board_slot, 0.39, 3.9
+place board_slot, 0.81, 3.9
+place board_slot, 1.23, 3.9
+place board_slot, 1.65, 3.9
+place board_slot, 2.07, 3.9
+place board_slot, 2.49, 3.9
+place board_slot, 2.91, 3.9, 1
+label -0.75, 2.5, 3, 3.1, Bench, 9 slots
+
+# survey transmitter rack, along the east wall, in front of the hatch
+rect 3, -2.25, 4.5, 3
+hatch 3, -2.25, 4.5, 3, 45, 0.35
+label 0.6, -0.6, 2.9, 0.0, Transmitter
+
+# ── SEALED ROOM ────────────────────────────────────────────────────
+rect 4.5, -3, 9, 4.5
+^text Sealed IX
+
+# the welded hatch, behind the rack
+door 4.5, 0.75, 4.5, 2.25 #8a2b1e
+label 4.65, 1.25, 7.2, 1.75, Welded hatch
+
+# Torvald's field bench, notebook and the padded case
+rect 5.4, 3.3, 8.85, 4.35
+place case_small, 7.6, 3.82
+label 5.4, 2.55, 8.85, 3.05, Torvald's bench, padded case
+
+# ── OUTSIDE ────────────────────────────────────────────────────────
+rect -8.25, -14, -5.25, -6
+^text Track
+hatch -8.25, -14, -5.25, -6, 90, 0.75
+label -8.1, -13.6, -5.4, -13.1, South to Glasshouse
