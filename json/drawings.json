@@ -1,28 +1,34 @@
 {
   "drawings": [
     {
+      "id": "component-gallery",
+      "file": "tc3/component-gallery.tc3",
+      "title": "Component Gallery",
+      "description": "All built-in furniture & fixture components (geomorphs-style legend)."
+    },
+    {
       "id": "submarine",
       "file": "tc3/submarine.tc3",
-      "title": "Instellarms 'Shield' Submarine — Deck Plan",
+      "title": "Instellarms 'Shield' Submarine \u2014 Deck Plan",
       "description": "Pressure hull with bow and stern domes, bulkhead door, and crew chairs."
     },
     {
       "id": "tower",
       "file": "tc3/tower.tc3",
-      "title": "Station Tower — Level 3",
-      "description": "Modular space station tower level — offices, conference room, observation deck."
+      "title": "Station Tower \u2014 Level 3",
+      "description": "Modular space station tower level \u2014 offices, conference room, observation deck."
     },
     {
       "id": "venue",
       "file": "tc3/venue.tc3",
       "title": "Venue",
-      "description": "Session 10 — All That Glitters venue map. Profunda Beehive, Enceladus."
+      "description": "Session 10 \u2014 All That Glitters venue map. Profunda Beehive, Enceladus."
     },
     {
       "id": "hatch-demo",
       "file": "tc3/hatch-demo.tc3",
       "title": "Hatch Fill Demo",
-      "description": "Demonstrates hatch: command — solid walls, restricted zones, crosshatch, partitions."
+      "description": "Demonstrates hatch: command \u2014 solid walls, restricted zones, crosshatch, partitions."
     },
     {
       "id": "pi-building-sub",

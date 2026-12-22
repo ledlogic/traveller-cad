@@ -507,10 +507,10 @@ function drawStructure(s, toScreen, scale, gridSize, wallWidth, docWallColor, el
       // top = highest world Y (min screen Y due to flip), bottom = lowest world Y (max screen Y)
       const highY = Math.max(s.y1, s.y2);
       const lowY  = Math.min(s.y1, s.y2);
-      const leftSup   = s.x1 < s.x2 ? s.noleft   : s.noright;
-      const rightSup  = s.x1 < s.x2 ? s.noright  : s.noleft;
-      const topSup    = s.notop;    // highest world Y = top of map
-      const bottomSup = s.nobottom; // lowest world Y = bottom of map
+	  const leftSup   = s.x1 < s.x2 ? s.noleft   : s.noright;
+	  const rightSup  = s.x1 < s.x2 ? s.noright  : s.noleft;
+	  const topSup    = s.notop;    // highest world Y = top of map
+	  const bottomSup = s.nobottom; // lowest world Y = bottom of map
       // Recalculate which screen edge is top/bottom based on world Y
       const [, sHighY] = toScreen(0, highY);
       const [, sLowY]  = toScreen(0, lowY);

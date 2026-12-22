@@ -89,7 +89,15 @@ place chair_rect, 5, 3, 1, 90
 
 Supports `rect`, `oval`, `wall`, `label` inside. Origin at component centre.
 
-**Built-in components:** `chair_rect`
+**Built-in components** (geomorphs-style furniture and fixtures, all facing +Y at angle 0):
+
+- Staterooms and furniture: `bed`, `bunk_beds`, `desk`, `desk_l`, `couch`, `chair_rect`, `chair_round`, `locker`, `weapons_locker`
+- Restroom and fresher: `toilet`, `sink`, `shower`, `fresher`
+- Medical: `low_berth`, `autodoc`, `medical_bed`
+- Lounge and commons: `table_round`, `table_square`, `mess_table`, `pool_table`, `galley`
+- Shipboard: `console`
+
+See the "Component Gallery" drawing in the selector for all of them laid out with labels. A `place:` with an unknown name draws a red X so you can spot typos.
 
 ---
 
