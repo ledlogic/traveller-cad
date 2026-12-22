@@ -49,7 +49,10 @@ label -10, -2, 10, 2, Cargo Bay
 | `wall` | `wall x1, y1, x2, y2 [, width] [#hex]` | Thick structural line |
 | `polyroom` / `endpolyroom` | `polyroom` ... `wall:` lines ... `endpolyroom` | Fills a room of any shape. The `wall:` lines between the two commands must meet end to end (each point joins exactly two walls) and enclose the room. The inside is filled and gridded on the world grid, so it lines up with neighbouring `rect` rooms. A second closed loop inside the first becomes a hole, such as a pillar. Keep partition walls outside the block. `^text:`, `^opacity:`, `^wallcolor:`, `^wallwidth:` and `^icon: eye` after `endpolyroom` apply to the room and its walls |
 | `door` | `door x1, y1, x2, y2 [#hex]` | Sliding door — wall line + hollow panel rect inset 0.3 m |
-| `label` | `label x1, y1, x2, y2, text` | Uppercase centred text; box height controls font size |
+| `stairs` / `stair` | `stairs x1,y1,z1, x2,y2,z2, x3,y3,z3, x4,y4,z4 [, treadDepth] [nowall] [#hex]` | Stair run defined by four corners with elevation (z); `treadDepth` defaults to 0.3 |
+| `hatch` | `hatch x1, y1, x2, y2, angle, spacing [#hex]` | Fills the box with parallel lines at `angle` degrees, `spacing` apart. See the `hatch-demo` drawing |
+| `image` / `img` | `image x1, y1, x2, y2, url` | Places a raster image (URL or filename) inside the bounding box |
+| `label` | `label x1, y1, x2, y2, text` | Uppercase centred text; box height controls font size (`text` is an alias) |
 | `@component … @end` | See below | Define a reusable component in local coordinates |
 | `place` | `place name, x, y [, scale [, angle]]` | Place a component at world position with optional scale and rotation |
 | `#` or `//` | `# comment` | Ignored |
@@ -58,10 +61,38 @@ label -10, -2, 10, 2, Cargo Bay
 
 Append after coordinates in any order:
 
-- `nowall` — suppress all outlines (fill + grid still draw)
-- `noflatwall` — semicircle only: suppress the closing straight edge
-- `noleftwall`, `norightwall`, `notopwall`, `nobottomwall` — suppress individual sides
-- `#rrggbb` — per-shape colour override
+- `nowall` — suppress all outlines (fill + grid still draw). Works on `rect`, `oval`, and `semicircle`
+- `#rrggbb` — per-shape colour override. Works on all three
+
+Directional side suppression differs by shape:
+
+- **`rect`** — `noleft`, `noright`, `notop`, `nobottom` (no `wall` suffix). `noleft`/`noright` suppress the screen-left (lower X) and screen-right (higher X) edges regardless of coordinate order; `notop`/`nobottom` suppress the highest and lowest world-Y edges. Each is also available as a caret command (see below)
+- **`semicircle`** — `noleftwall`, `norightwall`, `notopwall`, `nobottomwall` suppress individual curved sides; `noflatwall` suppresses the closing straight edge
+- **`oval`** — no directional flags; `nowall` only
+
+### Caret (`^`) modifier commands
+
+A line starting with `^` modifies the shape on the line above it (the colon after the name is optional). Boolean modifiers take no argument; the rest take one.
+
+| Modifier | Example | Effect |
+|---|---|---|
+| `^nowall` | `^nowall` | Suppress the previous shape's outline |
+| `^noleft` `^noright` `^notop` `^nobottom` | `^notop` | Suppress one edge of the previous `rect` (screen-left/right, highest/lowest world-Y) |
+| `^locked` | `^locked` | Lock a `door` so it isn't drag-selected or moved (doors only) |
+| `^text` | `^text Bridge` | Centred label on the shape |
+| `^text2` | `^text2 Deck 3` | Smaller secondary label below the main label |
+| `^textcolor` | `^textcolor #690000` | Label colour |
+| `^textoffset` | `^textoffset 0 -1.2` | Nudge the label by `dx dy` |
+| `^rotate-text` | `^rotate-text 90` | Rotate the label in degrees |
+| `^rotate` | `^rotate 45` or `^rotate 45, cx, cy` | Rotate the shape, optional pivot |
+| `^translate` | `^translate 2 0` | Move the shape by `dx dy` |
+| `^opacity` | `^opacity 0.4` | Fill opacity 0..1 |
+| `^elev` | `^elev 3` | Elevation tag for the shape |
+| `^wallwidth` | `^wallwidth 0.3` | Outline width override |
+| `^wallcolor` | `^wallcolor #1e4a3d` | Outline colour override |
+| `^bg` | `^bg #d8e8ff` | Fill colour |
+| `^img` | `^img panel.png` | Image fill for the shape |
+| `^icon` | `^icon eye` | Icon centred on the shape: `eye`, `camera`, `restricted`, `star`, `warning` (`eye` also marks it staff-only) |
 
 ### `place` — angle convention
 
@@ -176,6 +207,8 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.53 | 2026-12-22 | README accuracy pass: corrected the `rect`/`oval`/`semicircle` flag docs (rects use `noleft`/`noright`/`notop`/`nobottom`, not `...wall`; only `semicircle` uses the `...wall` spelling; `oval` has none); added `hatch`, `stairs`, and `image`/`img` to the command table with their real signatures; added a full caret (`^`) modifier reference |
+| v1.52 | 2026-12-21 | Added 20 built-in furniture and fixture components from the *Starship Geomorphs 2.0* symbol legend (`desk`, `bunk_beds`, `couch`, `toilet`, `sink`, `shower`, `fresher`, `low_berth`, `autodoc`, `table_round`, `pool_table`, and more); new `component-gallery` drawing; `noleft`/`noright` on `rect` now suppress the screen-left/right edge regardless of coordinate order; cache-bust bumped to v=210 |
 | v1.51 | 2026-10-07 | Removed the optional colon after command names from every example: the built-in sample script, the README Quick Start, component example and command table, the in-app reference panel, and the component editor's generated output. The one pair of colon examples left in the reference panel is the note that explains colons are optional. Version history rows keep their original wording. Cache-bust bumped |
 | v1.50 | 2026-10-07 | Removed the now-optional colon after command names from the 16 example drawings in `tc3/` (983 colons; colons inside label and title text kept). Output verified identical to before. `star-bird-1.tc3` left as written |
 | v1.49 | 2026-10-07 | The colon after a `^` command name is now optional (`^text Bridge`, `^textcolor #690000`, `^opacity 0.4`, and so on); main commands already allowed it; reference panel and cache-bust updated |
