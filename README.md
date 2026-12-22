@@ -207,6 +207,7 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.54 | 2026-12-22 | Removed a duplicate `⚬ Components` toolbar link in `index.html` (two identical links opened the component editor; kept the one grouped with the view toggles that opens in a new tab) |
 | v1.53 | 2026-12-22 | README accuracy pass: corrected the `rect`/`oval`/`semicircle` flag docs (rects use `noleft`/`noright`/`notop`/`nobottom`, not `...wall`; only `semicircle` uses the `...wall` spelling; `oval` has none); added `hatch`, `stairs`, and `image`/`img` to the command table with their real signatures; added a full caret (`^`) modifier reference |
 | v1.52 | 2026-12-21 | Added 20 built-in furniture and fixture components from the *Starship Geomorphs 2.0* symbol legend (`desk`, `bunk_beds`, `couch`, `toilet`, `sink`, `shower`, `fresher`, `low_berth`, `autodoc`, `table_round`, `pool_table`, and more); new `component-gallery` drawing; `noleft`/`noright` on `rect` now suppress the screen-left/right edge regardless of coordinate order; cache-bust bumped to v=210 |
 | v1.51 | 2026-10-07 | Removed the optional colon after command names from every example: the built-in sample script, the README Quick Start, component example and command table, the in-app reference panel, and the component editor's generated output. The one pair of colon examples left in the reference panel is the note that explains colons are optional. Version history rows keep their original wording. Cache-bust bumped |
