@@ -16,7 +16,7 @@ el.script.addEventListener('scroll', () => { el.gutter.scrollTop = el.script.scr
 
 /* ============================= run pipeline ============================= */
 function formatScript(text){
-  const SHAPE_CMDS = new Set(['rect','oval','semicircle','wall','door','image','label','text','place']);
+  const SHAPE_CMDS = new Set(['rect','oval','semicircle','arc','wall','door','image','label','text','place']);
 
   function isShapeLine(line){
     const t = line.trim().toLowerCase();

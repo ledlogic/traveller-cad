@@ -123,6 +123,18 @@ function parseScript(text){
           const nowall = /\bnowall\b/i.test(rest);
           const cm = rest.match(/#([0-9a-fA-F]{3,6})\b/);
           shapes.push({ type:'oval', x1:n[0],y1:n[1],x2:n[2],y2:n[3], nowall, color: cm?parseHex(cm[1]):null });
+        } else if (key === 'arc'){
+          const toks = rest.split(/[\s,]+/).filter(Boolean);
+          const nums = [];
+          for (const t of toks){ const v = parseFloat(t); if (!Number.isNaN(v) && /^[-+.\d]/.test(t)) nums.push(v); else break; }
+          let cx, cy, rx, ry, start, end;
+          if (nums.length >= 6){ [cx, cy, rx, ry, start, end] = nums; }
+          else if (nums.length >= 5){ cx = nums[0]; cy = nums[1]; rx = ry = nums[2]; start = nums[3]; end = nums[4]; }
+          else continue;
+          const mode = /\bpie\b/i.test(rest) ? 'pie' : /\bchord\b/i.test(rest) ? 'chord' : 'open';
+          const nowall = /\bnowall\b/i.test(rest);
+          const cm = rest.match(/#([0-9a-fA-F]{3,6})\b/);
+          shapes.push({ type:'arc', cx, cy, rx:Math.abs(rx), ry:Math.abs(ry), start, end, mode, nowall, color: cm?parseHex(cm[1]):null });
         } else if (key === 'label' || key === 'text'){
           const lm = rest.match(/^\s*(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)\s*,?\s*(.*)$/);
           if (lm) shapes.push({ type:'label', x1:parseFloat(lm[1]),y1:parseFloat(lm[2]),x2:parseFloat(lm[3]),y2:parseFloat(lm[4]), text:lm[5].trim() });
@@ -447,6 +459,27 @@ function parseScript(text){
           const color = cm ? parseHex(cm[1]) : null;
           doc.shapes.push({ type:'semicircle', x1:n[0], y1:n[1], x2:n[2], y2:n[3], dir,
             nowall, noleft, noright, notop, nobottom, noflatwall, color, lineNum });
+          break;
+        }
+        case 'arc': {
+          // arc cx, cy, r, startDeg, endDeg [, #hex]            (circular)
+          // arc cx, cy, rx, ry, startDeg, endDeg [, #hex]       (elliptical, 6 numbers)
+          // flags: pie (fill wedge to centre), chord (fill chord), nowall (no outline)
+          // angles are degrees, CCW, 0 = +X (east), 90 = +Y (north)
+          const toks = rest.split(/[\s,]+/).filter(Boolean);
+          const nums = [];
+          for (const t of toks){ const v = parseFloat(t); if (!Number.isNaN(v) && /^[-+.\d]/.test(t)) nums.push(v); else break; }
+          let cx, cy, rx, ry, start, end;
+          if (nums.length >= 6){ [cx, cy, rx, ry, start, end] = nums; }
+          else if (nums.length >= 5){ cx = nums[0]; cy = nums[1]; rx = ry = nums[2]; start = nums[3]; end = nums[4]; }
+          else throw new Error('arc: expected cx, cy, r, startDeg, endDeg');
+          const mode = /\bpie\b/i.test(rest) ? 'pie' : /\bchord\b/i.test(rest) ? 'chord' : 'open';
+          const nowall = /\bnowall\b/i.test(rest);
+          const cm = rest.match(/#([0-9a-fA-F]{3,6})\b/);
+          const color = cm ? parseHex(cm[1]) : null;
+          doc.shapes.push({ type:'arc', cx, cy, rx:Math.abs(rx), ry:Math.abs(ry), start, end, mode,
+            nowall, color, lineNum,
+            x1:cx-Math.abs(rx), y1:cy-Math.abs(ry), x2:cx+Math.abs(rx), y2:cy+Math.abs(ry) });
           break;
         }
         case 'wall': {

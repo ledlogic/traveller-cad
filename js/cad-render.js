@@ -141,6 +141,11 @@ function renderCanvas(){
     .filter(s => (s.type === 'rect' || s.type === 'oval' || s.type === 'semicircle' || s.type === 'polyroom') && vis(s))
     .forEach(s => drawStructure(s, toScreen, scale, currentDoc.gridSize, currentDoc.wallWidth, currentDoc.wallColor, elevMin, elevRange));
 
+  // arcs (curves / wedges)
+  currentDoc.shapes
+    .filter(s => s.type === 'arc' && vis(s))
+    .forEach(s => drawArc(s, toScreen, scale, currentDoc.wallWidth, currentDoc.wallColor));
+
   // walls on top
   currentDoc.shapes
     .filter(s => s.type === 'wall' && vis(s))
@@ -256,7 +261,7 @@ function renderCanvas(){
   if (cursorLineNum > 0 && currentDoc.shapes){
     const scriptLines = el.script.value.split('\n');
     const cursorLine = (scriptLines[cursorLineNum - 1] || '').trim();
-    const SHAPE_CMDS = new Set(['rect','oval','semicircle','wall','door','stairs','image','label','text','hatch','place','polyroom']);
+    const SHAPE_CMDS = new Set(['rect','oval','semicircle','arc','wall','door','stairs','image','label','text','hatch','place','polyroom']);
 
     const isShapeLine = (l) => {
       const key = l.trim().toLowerCase().split(/[\s:]/)[0];
@@ -281,7 +286,7 @@ function renderCanvas(){
     if (targetLineNum !== null){
       const hit = currentDoc.shapes.find(s =>
         s.lineNum === targetLineNum &&
-        ['rect','oval','semicircle','wall','door','stairs','image','hatch','polyroom'].includes(s.type)
+        ['rect','oval','semicircle','arc','wall','door','stairs','image','hatch','polyroom'].includes(s.type)
       );
       if (hit){
         const [hx1, hy1] = toScreen(hit.x1, hit.y1);
@@ -677,6 +682,48 @@ function drawStructure(s, toScreen, scale, gridSize, wallWidth, docWallColor, el
       shapePath(s, toScreen, scale);
       ctx.stroke();
     }
+  }
+  ctx.restore();
+}
+
+/* Arc: a stroked ellipse arc from startDeg to endDeg (CCW, 0 = +X, 90 = +Y).
+   mode 'open' strokes just the curve; 'pie' closes to the centre and fills;
+   'chord' closes endpoint-to-endpoint and fills. */
+function drawArc(s, toScreen, scale, defaultWidth, docWallColor){
+  const color = s.color || docWallColor || WALL_COLOR;
+  const lw = s.wallWidth !== undefined ? s.wallWidth : defaultWidth;
+  const startR = s.start * Math.PI / 180, endR = s.end * Math.PI / 180;
+  const sweep = endR - startR;
+  const steps = Math.max(2, Math.ceil(Math.abs(s.end - s.start) / 4));
+  const pts = [];
+  for (let i = 0; i <= steps; i++){
+    const a = startR + sweep * i / steps;
+    pts.push(toScreen(s.cx + s.rx * Math.cos(a), s.cy + s.ry * Math.sin(a)));
+  }
+  const [ccx, ccy] = toScreen(s.cx, s.cy);
+
+  const tracePath = () => {
+    ctx.beginPath();
+    if (s.mode === 'pie'){ ctx.moveTo(ccx, ccy); ctx.lineTo(pts[0][0], pts[0][1]); }
+    else ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (s.mode === 'pie' || s.mode === 'chord') ctx.closePath();
+  };
+
+  ctx.save();
+  if (s.opacity !== undefined) ctx.globalAlpha = s.opacity;
+  if (s.mode === 'pie' || s.mode === 'chord'){
+    tracePath();
+    ctx.fillStyle = s.bgColor || PAPER_COLOR;
+    ctx.fill();
+  }
+  if (!s.nowall){
+    ctx.lineWidth = Math.max(0.5, lw * scale);
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    tracePath();
+    ctx.stroke();
   }
   ctx.restore();
 }

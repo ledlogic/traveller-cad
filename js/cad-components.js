@@ -203,6 +203,44 @@ const BUILTIN_COMPONENTS = {
     { type:'line', x1:-0.55, y1:-0.02, x2:0.55, y2:-0.02 },
     { type:'oval', x1:-0.18, y1:-0.4, x2:0.18, y2:-0.04, nowall:false },
   ],
+
+  // Free Trader / Beowulf hull (top-down silhouette)
+  ship_free_trader: [
+    { type:'oval', x1:-6, y1:-8, x2:6, y2:9, nowall:false },
+    { type:'rect', x1:-5.4, y1:-10.6, x2:5.4, y2:-6.5, nowall:false },
+    { type:'oval', x1:-2.2, y1:7, x2:2.2, y2:10.4, nowall:false },
+    { type:'oval', x1:-6.6, y1:-1.5, x2:-4.2, y2:2.2, nowall:false },
+    { type:'oval', x1:4.2, y1:-1.5, x2:6.6, y2:2.2, nowall:false },
+    { type:'oval', x1:-3.6, y1:-12.2, x2:-1.1, y2:-10.3, nowall:false },
+    { type:'oval', x1:1.1, y1:-12.2, x2:3.6, y2:-10.3, nowall:false },
+    { type:'line', x1:0, y1:-8.5, x2:0, y2:8.2 },
+  ],
+
+  // Far Trader twin-hull (top-down silhouette)
+  ship_far_trader: [
+    { type:'oval', x1:-6, y1:-8, x2:6, y2:4.5, nowall:false },
+    { type:'oval', x1:-5.9, y1:0.5, x2:-1.1, y2:10.2, nowall:false },
+    { type:'oval', x1:1.1, y1:0.5, x2:5.9, y2:10.2, nowall:false },
+    { type:'rect', x1:-5.4, y1:-10.6, x2:5.4, y2:-6.8, nowall:false },
+    { type:'oval', x1:-3.6, y1:-12.2, x2:-1.1, y2:-10.3, nowall:false },
+    { type:'oval', x1:1.1, y1:-12.2, x2:3.6, y2:-10.3, nowall:false },
+    { type:'oval', x1:-1.5, y1:-1.5, x2:1.5, y2:2.5, nowall:false },
+    { type:'line', x1:0, y1:-8.5, x2:0, y2:1 },
+  ],
+
+  // Scout/Courier Type-S wedge (top-down silhouette)
+  ship_scout: [
+    { type:'oval', x1:-3.2, y1:-7.5, x2:3.2, y2:5, nowall:false },
+    { type:'rect', x1:-3.2, y1:-2, x2:3.2, y2:5, nowall:true },
+    { type:'line', x1:-3.2, y1:5, x2:0, y2:9 },
+    { type:'line', x1:3.2, y1:5, x2:0, y2:9 },
+    { type:'line', x1:-3.2, y1:5, x2:3.2, y2:5 },
+    { type:'oval', x1:-6.5, y1:-8, x2:-2, y2:-2.5, nowall:false },
+    { type:'oval', x1:2, y1:-8, x2:6.5, y2:-2.5, nowall:false },
+    { type:'oval', x1:-1.6, y1:-0.5, x2:1.6, y2:2.7, nowall:false },
+    { type:'oval', x1:-2.4, y1:-9.2, x2:-0.2, y2:-7.4, nowall:false },
+    { type:'oval', x1:0.2, y1:-9.2, x2:2.4, y2:-7.4, nowall:false },
+  ],
 };
 
 /* ============================= component rendering ============================= */
@@ -271,6 +309,26 @@ function drawPlacements(placements, parsedComponents, toScreen, scale, wallWidth
         ctx.beginPath();
         ctx.moveTo(s.x1, -s.y1); ctx.lineTo(s.x2, -s.y2);
         ctx.stroke();
+      } else if (s.type === 'arc'){
+        // component arc — local space, Y negated like the other primitives
+        const startR = s.start * Math.PI / 180, endR = s.end * Math.PI / 180;
+        const sweep = endR - startR;
+        const steps = Math.max(2, Math.ceil(Math.abs(s.end - s.start) / 4));
+        const pt = (i) => { const a = startR + sweep * i / steps;
+          return [s.cx + s.rx * Math.cos(a), -(s.cy + s.ry * Math.sin(a))]; };
+        const trace = () => {
+          ctx.beginPath();
+          if (s.mode === 'pie'){ ctx.moveTo(s.cx, -s.cy); const p0 = pt(0); ctx.lineTo(p0[0], p0[1]); }
+          else { const p0 = pt(0); ctx.moveTo(p0[0], p0[1]); }
+          for (let i = 1; i <= steps; i++){ const p = pt(i); ctx.lineTo(p[0], p[1]); }
+          if (s.mode === 'pie' || s.mode === 'chord') ctx.closePath();
+        };
+        if (s.mode === 'pie' || s.mode === 'chord'){ trace(); ctx.fillStyle = PAPER_COLOR; ctx.fill(); }
+        if (!s.nowall){
+          ctx.strokeStyle = s.color || wallColor || WALL_COLOR;
+          ctx.lineWidth = compLW; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          trace(); ctx.stroke();
+        }
       }
     }
 
