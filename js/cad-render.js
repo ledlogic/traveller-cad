@@ -313,6 +313,96 @@ function renderCanvas(){
   el.worldStatus.innerHTML = `world <span>${fmt(x1)}, ${fmt(y1)}</span> to <span>${fmt(x2)}, ${fmt(y2)}</span> &nbsp;·&nbsp; units <span>${currentDoc.units || '—'}</span> &nbsp;·&nbsp; grid <span>${currentDoc.gridSize}</span>`;
   el.scaleStatus.textContent = `zoom ${Math.round(zoomLevel * 100)}% · 1 unit ≈ ${scale.toFixed(1)} px`;
   drawHoverGuides();
+
+  // measure tool overlay (drawn on top of everything)
+  if (measureMode || (measurePoints && measurePoints.length)){
+    drawMeasureOverlay(toScreen);
+  }
+}
+
+/* measure-tool overlay: amber polyline, per-segment lengths, and a running
+   total in metres and inches (1.5 m = 1 in). Points are world-space. */
+function drawMeasureOverlay(toScreen){
+  const AMBER = 'rgba(251,173,96,0.95)';
+  if (!measurePoints || !measurePoints.length){ return; }
+  const pts = measurePoints.map(p => toScreen(p.wx, p.wy));
+
+  ctx.save();
+  ctx.font = '11px monospace';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+
+  const labelBox = (text, sx, sy) => {
+    const w = ctx.measureText(text).width;
+    ctx.save();
+    ctx.fillStyle = 'rgba(20,28,26,0.85)';
+    ctx.fillRect(sx - 3, sy - 8, w + 6, 16);
+    ctx.fillStyle = AMBER;
+    ctx.fillText(text, sx, sy + 1);
+    ctx.restore();
+  };
+
+  // committed segments
+  ctx.strokeStyle = AMBER;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.stroke();
+
+  // rubber-band segment to the cursor while still drawing
+  let rubber = null;
+  if (measureHoverWorld && !measureDone){
+    rubber = toScreen(measureHoverWorld.wx, measureHoverWorld.wy);
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    ctx.lineTo(rubber[0], rubber[1]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // vertex dots
+  ctx.fillStyle = AMBER;
+  pts.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 2 * Math.PI); ctx.fill(); });
+
+  // per-segment length labels + running total (world metres)
+  let total = 0;
+  for (let i = 1; i < measurePoints.length; i++){
+    const d = Math.hypot(measurePoints[i].wx - measurePoints[i-1].wx,
+                         measurePoints[i].wy - measurePoints[i-1].wy);
+    total += d;
+    const mx = (pts[i][0] + pts[i-1][0]) / 2, my = (pts[i][1] + pts[i-1][1]) / 2;
+    labelBox(`${d.toFixed(2)} m`, mx + 4, my);
+  }
+
+  // live segment length while drawing
+  let liveTotal = total;
+  if (rubber){
+    const last = measurePoints[measurePoints.length - 1];
+    const d = Math.hypot(measureHoverWorld.wx - last.wx, measureHoverWorld.wy - last.wy);
+    liveTotal += d;
+    const mx = (rubber[0] + pts[pts.length - 1][0]) / 2, my = (rubber[1] + pts[pts.length - 1][1]) / 2;
+    labelBox(`${d.toFixed(2)} m`, mx + 4, my);
+  }
+
+  // total badge (metres + inches) anchored at the active end
+  if (measurePoints.length >= 2 || rubber){
+    const anchor = rubber || pts[pts.length - 1];
+    const text = `Σ ${liveTotal.toFixed(2)} m  ·  ${(liveTotal / 1.5).toFixed(2)} in`;
+    const w = ctx.measureText(text).width;
+    const bx = anchor[0] + 10, by = anchor[1] - 16;
+    ctx.fillStyle = 'rgba(20,28,26,0.92)';
+    ctx.fillRect(bx - 4, by - 9, w + 8, 18);
+    ctx.strokeStyle = AMBER;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx - 4, by - 9, w + 8, 18);
+    ctx.fillStyle = AMBER;
+    ctx.fillText(text, bx, by);
+  }
+
+  ctx.restore();
 }
 
 /* Hover guides: a thin light-orange horizontal and vertical line through the pointer,

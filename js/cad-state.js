@@ -17,6 +17,12 @@ let cursorLineNum = -1;   // 1-based line number of cursor in script editor
 let zoomLevel = 1.0;   // multiplier on top of the fit-to-canvas scale
 let panX = 0, panY = 0; // pan offset in screen pixels
 
+// measure tool
+let measureMode = false;      // true while the measure tool is armed
+let measurePoints = [];       // [{wx,wy}] world-space polyline vertices
+let measureHoverWorld = null; // {wx,wy} rubber-band endpoint at the cursor
+let measureDone = false;      // true after a right-click finalises the polyline
+
 /* ============================= dom refs ============================= */
 const el = {
   script: document.getElementById('script'),
@@ -40,6 +46,7 @@ const el = {
   btnDebug: document.getElementById('btnDebug'),
   btnStaff: document.getElementById('btnStaff'),
   btnInches: document.getElementById('btnInches'),
+  btnMeasure: document.getElementById('btnMeasure'),
   btnZoomIn: document.getElementById('btnZoomIn'),
   btnZoomOut: document.getElementById('btnZoomOut'),
   btnZoomReset: document.getElementById('btnZoomReset'),

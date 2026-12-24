@@ -57,6 +57,32 @@ el.btnInches.addEventListener('click', () => {
   renderCanvas();
 });
 
+/* ============================= measure tool ============================= */
+function enterMeasure(){
+  measureMode = true;
+  measurePoints = [];
+  measureHoverWorld = null;
+  measureDone = false;
+  selectedIndices = new Set();
+  el.btnMeasure.classList.add('active');
+  el.canvas.style.cursor = 'crosshair';
+  updateInfoBar();
+  renderCanvas();
+}
+function exitMeasure(){
+  measureMode = false;
+  measurePoints = [];
+  measureHoverWorld = null;
+  measureDone = false;
+  el.btnMeasure.classList.remove('active');
+  el.canvas.style.cursor = '';
+  updateInfoBar();
+  renderCanvas();
+}
+el.btnMeasure.addEventListener('click', () => {
+  if (measureMode) exitMeasure(); else enterMeasure();
+});
+
 /* ============================= zoom ============================= */
 const ZOOM_STEP = 1.25;
 const ZOOM_MIN  = 0.1;
@@ -243,6 +269,19 @@ function jumpToShapeAtScreen(clientX, clientY){
 
 el.canvas.addEventListener('mousedown', (e) => {
   if (e.button !== 0) return;
+
+  // Measure tool: each left click drops a polyline vertex
+  if (measureMode){
+    const wpos = screenToWorld(e.clientX, e.clientY);
+    if (wpos){
+      if (measureDone){ measurePoints = []; measureDone = false; } // start a fresh run
+      measurePoints.push({ wx: wpos.wx, wy: wpos.wy });
+      renderCanvas();
+    }
+    e.preventDefault();
+    return;
+  }
+
   const idx = findNearestPlacement(e.clientX, e.clientY);
 
   if (e.shiftKey && idx >= 0){
@@ -291,6 +330,19 @@ el.canvas.addEventListener('mousedown', (e) => {
     updateInfoBar();
     renderCanvas();
   }
+});
+
+/* ── right-click finishes a measurement ─────────────────────────── */
+el.canvas.addEventListener('contextmenu', (e) => {
+  if (!measureMode) return;
+  e.preventDefault();               // suppress the browser menu while measuring
+  if (measurePoints.length >= 2){
+    measureDone = true;
+    measureHoverWorld = null;
+  } else {
+    measurePoints = [];             // nothing meaningful drawn yet, just reset
+  }
+  renderCanvas();
 });
 
 /* ── mouse move ─────────────────────────────────────────────────── */
@@ -367,6 +419,7 @@ window.addEventListener('keydown', (e) => {
   }
 
   if (e.key === 'Escape'){
+    if (measureMode){ exitMeasure(); return; }  // escape the measure/line mode
     selectedIndices = new Set();
     renderCanvas();
   }
@@ -408,10 +461,15 @@ el.canvas.addEventListener('mousemove', (e) => {
     el.hud.innerHTML = `x <b>${fmt(hoverWx)}</b> · y <b>${fmt(hoverWy)}</b>`;
   }
 
+  // Measure tool: track the cursor as the live rubber-band endpoint
+  if (measureMode && measurePoints.length && !measureDone){
+    measureHoverWorld = { wx: hoverWx, wy: hoverWy };
+  }
+
   // Selection info — separate upper-right element
   updateInfoBar();
 
-  if (showAnchors || dragState) renderCanvas();
+  if (showAnchors || dragState || (measureMode && measurePoints.length && !measureDone)) renderCanvas();
 });
 
 function updateInfoBar(){
