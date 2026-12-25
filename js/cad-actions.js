@@ -83,6 +83,58 @@ el.btnMeasure.addEventListener('click', () => {
   if (measureMode) exitMeasure(); else enterMeasure();
 });
 
+/* ============================= polyline wall tool ============================= */
+const SNAP_STEPS = [0, 0.25, 0.5, 1, 1.5, 3];
+function snapWorld(wx, wy){
+  if (wallQuantize > 0){
+    wx = Math.round(wx / wallQuantize) * wallQuantize;
+    wy = Math.round(wy / wallQuantize) * wallQuantize;
+  }
+  return { wx, wy };
+}
+function enterWall(){
+  if (measureMode) exitMeasure();
+  wallMode = true;
+  wallPoints = [];
+  wallHoverWorld = null;
+  selectedIndices = new Set();
+  el.btnWall.classList.add('active');
+  el.canvas.style.cursor = 'crosshair';
+  updateInfoBar();
+  renderCanvas();
+}
+function exitWall(){            // leave the tool, discarding any uncommitted line
+  wallMode = false;
+  wallPoints = [];
+  wallHoverWorld = null;
+  el.btnWall.classList.remove('active');
+  el.canvas.style.cursor = '';
+  updateInfoBar();
+  renderCanvas();
+}
+function fmtCoord(v){ return (Math.round(v * 1000) / 1000).toString(); }
+function commitWalls(){        // write one `wall` line per segment into the script
+  if (wallPoints.length < 2) return false;
+  const lines = [];
+  for (let i = 1; i < wallPoints.length; i++){
+    const a = wallPoints[i-1], b = wallPoints[i];
+    lines.push(`wall ${fmtCoord(a.wx)} ${fmtCoord(a.wy)} ${fmtCoord(b.wx)} ${fmtCoord(b.wy)}`);
+  }
+  const base = el.script.value.replace(/\s*$/, '');
+  el.script.value = base + '\n\n' + lines.join('\n') + '\n';
+  runScript();
+  return true;
+}
+el.btnWall.addEventListener('click', () => {
+  if (wallMode) exitWall(); else enterWall();
+});
+el.btnSnap.addEventListener('click', () => {
+  const i = SNAP_STEPS.indexOf(wallQuantize);
+  wallQuantize = SNAP_STEPS[(i + 1) % SNAP_STEPS.length];
+  el.btnSnap.textContent = wallQuantize > 0 ? `Snap ${wallQuantize}m` : 'Snap off';
+  el.btnSnap.classList.toggle('active', wallQuantize > 0);
+});
+
 /* ============================= zoom ============================= */
 const ZOOM_STEP = 1.25;
 const ZOOM_MIN  = 0.1;
@@ -282,6 +334,17 @@ el.canvas.addEventListener('mousedown', (e) => {
     return;
   }
 
+  // Wall tool: each left click drops a (snapped) wall vertex
+  if (wallMode){
+    const wpos = screenToWorld(e.clientX, e.clientY);
+    if (wpos){
+      wallPoints.push(snapWorld(wpos.wx, wpos.wy));
+      renderCanvas();
+    }
+    e.preventDefault();
+    return;
+  }
+
   const idx = findNearestPlacement(e.clientX, e.clientY);
 
   if (e.shiftKey && idx >= 0){
@@ -334,15 +397,19 @@ el.canvas.addEventListener('mousedown', (e) => {
 
 /* ── right-click finishes a measurement ─────────────────────────── */
 el.canvas.addEventListener('contextmenu', (e) => {
-  if (!measureMode) return;
-  e.preventDefault();               // suppress the browser menu while measuring
-  if (measurePoints.length >= 2){
-    measureDone = true;
-    measureHoverWorld = null;
-  } else {
-    measurePoints = [];             // nothing meaningful drawn yet, just reset
+  if (measureMode){
+    e.preventDefault();             // suppress the browser menu while measuring
+    if (measurePoints.length >= 2){ measureDone = true; measureHoverWorld = null; }
+    else { measurePoints = []; }
+    renderCanvas();
+    return;
   }
-  renderCanvas();
+  if (wallMode){
+    e.preventDefault();             // right-click commits the walls, stays armed for the next run
+    if (commitWalls()){ wallPoints = []; wallHoverWorld = null; }
+    renderCanvas();
+    return;
+  }
 });
 
 /* ── mouse move ─────────────────────────────────────────────────── */
@@ -387,6 +454,18 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '-' || e.key === '_') { e.preventDefault(); applyZoom(1 / ZOOM_STEP); return; }
   if (e.key === '1')                  { e.preventDefault(); resetZoom(); return; }
 
+  // Arrow-key panning (content follows the arrow, like dragging the canvas; Shift = coarse)
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown'){
+    e.preventDefault();
+    const step = e.shiftKey ? 160 : 40;
+    if (e.key === 'ArrowRight') panX += step;
+    else if (e.key === 'ArrowLeft') panX -= step;
+    else if (e.key === 'ArrowDown') panY += step;
+    else if (e.key === 'ArrowUp') panY -= step;
+    renderCanvas();
+    return;
+  }
+
   // Component shortcuts — need at least one selected
   if (e.key === 'r' || e.key === 'R'){
     if (e.ctrlKey || e.metaKey) return;
@@ -420,6 +499,7 @@ window.addEventListener('keydown', (e) => {
 
   if (e.key === 'Escape'){
     if (measureMode){ exitMeasure(); return; }  // escape the measure/line mode
+    if (wallMode){ commitWalls(); exitWall(); return; }  // finish & commit the wall run
     selectedIndices = new Set();
     renderCanvas();
   }
@@ -466,10 +546,16 @@ el.canvas.addEventListener('mousemove', (e) => {
     measureHoverWorld = { wx: hoverWx, wy: hoverWy };
   }
 
+  // Wall tool: track the cursor (snapped) as the live rubber-band endpoint
+  if (wallMode && wallPoints.length){
+    wallHoverWorld = snapWorld(hoverWx, hoverWy);
+  }
+
   // Selection info — separate upper-right element
   updateInfoBar();
 
-  if (showAnchors || dragState || (measureMode && measurePoints.length && !measureDone)) renderCanvas();
+  if (showAnchors || dragState || (measureMode && measurePoints.length && !measureDone)
+      || (wallMode && wallPoints.length)) renderCanvas();
 });
 
 function updateInfoBar(){

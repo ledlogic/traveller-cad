@@ -46,13 +46,13 @@
       "id": "venue",
       "file": "tc3/venue.tc3",
       "title": "Eol10 All That Glitters: Venue",
-      "description": "Session 10 — All That Glitters venue map. Profunda Beehive, Enceladus."
+      "description": "Session 10 \u2014 All That Glitters venue map. Profunda Beehive, Enceladus."
     },
     {
       "id": "hatch-demo",
       "file": "tc3/hatch-demo.tc3",
       "title": "Hatch Fill Demo",
-      "description": "Demonstrates hatch: command — solid walls, restricted zones, crosshatch, partitions."
+      "description": "Demonstrates hatch: command \u2014 solid walls, restricted zones, crosshatch, partitions."
     },
     {
       "id": "submarine",
@@ -232,7 +232,25 @@
       "id": "tower",
       "file": "tc3/tower.tc3",
       "title": "Station Tower: Level 3",
-      "description": "Modular space station tower level — offices, conference room, observation deck."
+      "description": "Modular space station tower level \u2014 offices, conference room, observation deck."
+    },
+    {
+      "id": "far-trader",
+      "file": "tc3/far-trader.tc3",
+      "title": "Far Trader (map + hull)",
+      "description": "Far Trader reference image with the traced, connected hull outline overlaid."
+    },
+    {
+      "id": "beowulf",
+      "file": "tc3/beowulf.tc3",
+      "title": "Free Trader Beowulf (map + hull)",
+      "description": "Beowulf reference image with the traced hull outline, aligned to the 0.25 grid."
+    },
+    {
+      "id": "courier",
+      "file": "tc3/courier.tc3",
+      "title": "Scout-Courier (map)",
+      "description": "100-ton Scout-Courier deck plan reference image."
     }
   ]
 }

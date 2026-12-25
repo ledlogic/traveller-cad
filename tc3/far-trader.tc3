@@ -1,0 +1,54 @@
+title Far Trader (reference map + traced hull)
+units m
+grid 1.5
+world -4 -4 138 104
+wallcolor #3d85c6
+
+image 0, 0, 134.4, 100, img/far-trader.png
+
+wall 25.5 89.5 25.5 96
+wall 38 89.5 25.5 89.5
+wall 38 89.5 38 96
+wall 23 98.5 16 98.5
+wall 16 98.5 14.5 98
+wall 14.5 98 13 96
+wall 13 96 11 90
+wall 11 90 9.5 84.5
+wall 9.5 84.5 8 76.5
+wall 8 76.5 8 72
+wall 8 68 8 67
+wall 8 65.5 8 53
+wall 8 51.5 8 40
+wall 8 40 4.5 29
+wall 4.5 29 2.5 19
+wall 2.5 19 1.5 10
+wall 1.5 10 1.5 3
+wall 1.5 3 3.5 1
+wall 3.5 1 8 1
+wall 8 1 10 3
+wall 10 3 53.5 3
+wall 53.5 3 55.5 1
+wall 55.5 1 60 1
+wall 60 1 62 3
+wall 62 10 62 3
+wall 61 19 62 10
+wall 61 19 59 29
+wall 59 29 55.5 40
+wall 55.5 40 55.5 51.5
+wall 55.5 52.5 55.5 65.5
+wall 55.5 68 55.5 67
+wall 40.5 98.5 46.5 98.5
+wall 46.5 98.5 49 98
+wall 49 98 50.5 96
+wall 50.5 96 52.5 90
+wall 52.5 90 54 84.5
+wall 54 84.5 55.5 76.5
+wall 55.5 76.5 55.5 72
+wall 8 51.5 8 53
+wall 8 65.5 8 67
+wall 8 68 8 72
+wall 55.5 51.5 55.5 52.5
+wall 55.5 65.5 55.5 67
+wall 55.5 68 55.5 72
+arc 23 96 2.5 0 90
+arc 40.5 96 2.5 90 180

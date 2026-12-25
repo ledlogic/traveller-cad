@@ -323,6 +323,70 @@ function renderCanvas(){
   if (measureMode || (measurePoints && measurePoints.length)){
     drawMeasureOverlay(toScreen);
   }
+  // wall tool overlay
+  if (wallMode && wallPoints && wallPoints.length){
+    drawWallOverlay(toScreen);
+  }
+}
+
+/* wall-tool overlay: green rubber-band polyline with per-segment lengths,
+   previewing the connected walls before they are written to the script. */
+function drawWallOverlay(toScreen){
+  const GREEN = 'rgba(38,160,90,0.95)';
+  const pts = wallPoints.map(p => toScreen(p.wx, p.wy));
+  const all = wallPoints.slice();
+  let rubber = null;
+  if (wallHoverWorld){ rubber = toScreen(wallHoverWorld.wx, wallHoverWorld.wy); }
+
+  ctx.save();
+  ctx.font = '11px monospace';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const labelBox = (text, sx, sy) => {
+    const w = ctx.measureText(text).width;
+    ctx.save();
+    ctx.fillStyle = 'rgba(20,28,26,0.85)';
+    ctx.fillRect(sx - 3, sy - 8, w + 6, 16);
+    ctx.fillStyle = GREEN;
+    ctx.fillText(text, sx, sy + 1);
+    ctx.restore();
+  };
+
+  // placed segments
+  if (pts.length > 1){
+    ctx.strokeStyle = GREEN; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke();
+  }
+  // rubber band to the cursor
+  if (rubber && pts.length){
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = GREEN; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    ctx.lineTo(rubber[0], rubber[1]);
+    ctx.stroke();
+    ctx.restore();
+  }
+  // vertex dots
+  ctx.fillStyle = GREEN;
+  pts.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 2 * Math.PI); ctx.fill(); });
+  // per-segment length labels
+  for (let i = 1; i < all.length; i++){
+    const d = Math.hypot(all[i].wx - all[i-1].wx, all[i].wy - all[i-1].wy);
+    const mx = (pts[i][0] + pts[i-1][0]) / 2, my = (pts[i][1] + pts[i-1][1]) / 2;
+    labelBox(`${d.toFixed(2)} m`, mx + 4, my);
+  }
+  if (rubber && all.length){
+    const last = all[all.length - 1];
+    const d = Math.hypot(wallHoverWorld.wx - last.wx, wallHoverWorld.wy - last.wy);
+    const mx = (rubber[0] + pts[pts.length - 1][0]) / 2, my = (rubber[1] + pts[pts.length - 1][1]) / 2;
+    labelBox(`${d.toFixed(2)} m`, mx + 4, my);
+  }
+  ctx.restore();
 }
 
 /* measure-tool overlay: amber polyline, per-segment lengths, and a running

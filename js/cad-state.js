@@ -23,6 +23,12 @@ let measurePoints = [];       // [{wx,wy}] world-space polyline vertices
 let measureHoverWorld = null; // {wx,wy} rubber-band endpoint at the cursor
 let measureDone = false;      // true after a right-click finalises the polyline
 
+// polyline wall tool
+let wallMode = false;         // true while the wall-drawing tool is armed
+let wallPoints = [];          // [{wx,wy}] snapped world-space vertices
+let wallHoverWorld = null;    // {wx,wy} snapped rubber-band endpoint
+let wallQuantize = 0.5;       // snap increment in metres (0 = off)
+
 /* ============================= dom refs ============================= */
 const el = {
   script: document.getElementById('script'),
@@ -47,6 +53,8 @@ const el = {
   btnStaff: document.getElementById('btnStaff'),
   btnInches: document.getElementById('btnInches'),
   btnMeasure: document.getElementById('btnMeasure'),
+  btnWall: document.getElementById('btnWall'),
+  btnSnap: document.getElementById('btnSnap'),
   btnZoomIn: document.getElementById('btnZoomIn'),
   btnZoomOut: document.getElementById('btnZoomOut'),
   btnZoomReset: document.getElementById('btnZoomReset'),
