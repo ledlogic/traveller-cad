@@ -209,6 +209,9 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.73 | 2026-12-25 | Reference ship drawings retitled `Ship: <name>` (Cargo Shuttle, Far Trader, Free Trader Beowulf, Scout-Courier) in both `drawings.json` and each file's `title` line, so they sort together in the drawing picker; scenario ships stay under their scenario prefix |
+| v1.72 | 2026-12-25 | `cargo-shuttle` drawing rotated nose-up (plan image and traced hull together, (x, y) -> (30 - y, x)), matching the other ship maps; image renamed `img/cargo-shuttle-up.png` so browsers fetch the new file. The component was already nose-up and is unchanged |
+| v1.71 | 2026-12-25 | Added `ship_cargo_shuttle` (Small Craft Catalogue p.17), traced from the deck plan by contour, snapped to 0.25 m and mirrored about the centreline, true scale 33 m x 20 m with delta wings. New `cargo-shuttle` drawing (plan image placed so its squares land on the 1.5 m grid, hull overlaid). The Halcourt lighter in berth 14 of the apron now uses it. Cache-bust 221 |
 | v1.70 | 2026-12-25 | Rebuilt `ship_free_trader` from the traced Beowulf hull (wall + arc outline, mirrored symmetric about its centre axis, bow arc aligned to the 0.25 grid), replacing the old ovoid; the four free-trader berths on the Halcourt apron now use it. Saved both traced hulls into the build as drawings (`far-trader`, `beowulf`, now map + hull). Cache-bust 220 |
 | v1.69 | 2026-12-25 | Arrow keys pan the view (content follows the arrow, like dragging the canvas); hold Shift for a coarser step. Cache-bust 219 |
 | v1.68 | 2026-12-25 | Added a polyline **Wall** tool (`✏️ Wall`): click to drop connected wall vertices with a live rubber-band preview and per-segment lengths, right-click or Esc to finish (writes one `wall` line per segment into the script). New **Snap** button quantises clicks, default 0.5 m, cycling 0.25/0.5/1/1.5/3 m or off. Cache-bust 218 |

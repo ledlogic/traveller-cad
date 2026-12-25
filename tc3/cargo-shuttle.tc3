@@ -1,0 +1,32 @@
+title Ship: Cargo Shuttle
+units m
+grid 1.5
+world 2 2 28 42
+wallcolor #3d85c6
+
+# Small Craft Catalogue, p.17. 40 tons, TL12. 1 square = 1.5 m. Hull traced from the deck plan,
+# snapped to 0.25 m and mirrored about the centreline (x = 15). Drawn nose-up.
+image 4.194, 3.504, 25.986, 40.224, img/cargo-shuttle-up.png
+
+wall 15 5.75 14.75 5.75
+wall 14.75 5.75 14.25 6
+wall 14.25 6 12 8
+wall 12 8 5 8
+wall 5 8 5 9.75
+wall 5 9.75 6.75 10.75
+wall 6.75 10.75 11 20.25
+wall 11 20.25 11 31.5
+wall 11 31.5 13.75 38.25
+wall 13.75 38.25 14.25 38.75
+wall 14.25 38.75 15 38.75
+wall 15 38.75 15.75 38.75
+wall 15.75 38.75 16.25 38.25
+wall 16.25 38.25 19 31.5
+wall 19 31.5 19 20.25
+wall 19 20.25 23.25 10.75
+wall 23.25 10.75 25 9.75
+wall 25 9.75 25 8
+wall 25 8 18 8
+wall 18 8 15.75 6
+wall 15.75 6 15.25 5.75
+wall 15.25 5.75 15 5.75

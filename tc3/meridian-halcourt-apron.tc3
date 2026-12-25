@@ -8,6 +8,7 @@ componentthickness 0.1
 
 # Chapter 6 section 6.2, the apron table. Halcourt is a class B starport under a dome, 340 km from the sinkhole.
 # Layout is HOMEBREW. The chapter fixes the six marked berths (3, 5, 7, 9, 11, 14) and what is on them. The rest of the field is chosen here.
+# Berth 14, the Halcourt lighter, is drawn as the Cargo Shuttle (Small Craft Catalogue p.17, 40 tons, TL12), at 0.45 scale to sit with the trader silhouettes.
 # Berth 12 holds the expedition's own ship, Sedimental Value. The chapter does not give its berth, so that is a placement made here.
 
 # -- DOME WALL
@@ -79,7 +80,7 @@ rect 31, -30, 49, -4
 label 31.0, -30.0, 49.0, -27.0, 13
 rect 51, -30, 69, -4
 label 51.0, -30.0, 69.0, -27.0, 14
-oval 56.0, -22.5, 64.0, -8.5
+place ship_cargo_shuttle, 60, -17, 0.45, 0
 label 51, -13.7, 69, -11.3, Halcourt lighter
 label 51, -16.55, 69, -14.45, PAL-0003
 label 51, -19.55, 69, -17.45, Local

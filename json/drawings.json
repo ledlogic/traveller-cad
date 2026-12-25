@@ -237,20 +237,26 @@
     {
       "id": "far-trader",
       "file": "tc3/far-trader.tc3",
-      "title": "Far Trader (map + hull)",
+      "title": "Ship: Far Trader",
       "description": "Far Trader reference image with the traced, connected hull outline overlaid."
     },
     {
       "id": "beowulf",
       "file": "tc3/beowulf.tc3",
-      "title": "Free Trader Beowulf (map + hull)",
+      "title": "Ship: Free Trader Beowulf",
       "description": "Beowulf reference image with the traced hull outline, aligned to the 0.25 grid."
     },
     {
       "id": "courier",
       "file": "tc3/courier.tc3",
-      "title": "Scout-Courier (map)",
+      "title": "Ship: Scout-Courier",
       "description": "100-ton Scout-Courier deck plan reference image."
+    },
+    {
+      "id": "cargo-shuttle",
+      "file": "tc3/cargo-shuttle.tc3",
+      "title": "Ship: Cargo Shuttle",
+      "description": "Small Craft Catalogue p.17 cargo shuttle deck plan with the traced, symmetric hull outline."
     }
   ]
 }

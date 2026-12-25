@@ -300,6 +300,31 @@ const BUILTIN_COMPONENTS = {
     { type:'oval', x1:-2.4, y1:-9.2, x2:-0.2, y2:-7.4, nowall:false },
     { type:'oval', x1:0.2, y1:-9.2, x2:2.4, y2:-7.4, nowall:false },
   ],
+  // Cargo Shuttle (Small Craft Catalogue p.17) - top-down silhouette with delta wings, true scale (33 m x 19.75 m)
+  ship_cargo_shuttle: [
+    { type:'wall', x1:0, y1:-16.5, x2:-0.25, y2:-16.5 },
+    { type:'wall', x1:-0.25, y1:-16.5, x2:-0.75, y2:-16.25 },
+    { type:'wall', x1:-0.75, y1:-16.25, x2:-3, y2:-14.25 },
+    { type:'wall', x1:-3, y1:-14.25, x2:-10, y2:-14.25 },
+    { type:'wall', x1:-10, y1:-14.25, x2:-10, y2:-12.5 },
+    { type:'wall', x1:-10, y1:-12.5, x2:-8.25, y2:-11.5 },
+    { type:'wall', x1:-8.25, y1:-11.5, x2:-4, y2:-2 },
+    { type:'wall', x1:-4, y1:-2, x2:-4, y2:9.25 },
+    { type:'wall', x1:-4, y1:9.25, x2:-1.25, y2:16 },
+    { type:'wall', x1:-1.25, y1:16, x2:-0.75, y2:16.5 },
+    { type:'wall', x1:-0.75, y1:16.5, x2:0, y2:16.5 },
+    { type:'wall', x1:0, y1:16.5, x2:0.75, y2:16.5 },
+    { type:'wall', x1:0.75, y1:16.5, x2:1.25, y2:16 },
+    { type:'wall', x1:1.25, y1:16, x2:4, y2:9.25 },
+    { type:'wall', x1:4, y1:9.25, x2:4, y2:-2 },
+    { type:'wall', x1:4, y1:-2, x2:8.25, y2:-11.5 },
+    { type:'wall', x1:8.25, y1:-11.5, x2:10, y2:-12.5 },
+    { type:'wall', x1:10, y1:-12.5, x2:10, y2:-14.25 },
+    { type:'wall', x1:10, y1:-14.25, x2:3, y2:-14.25 },
+    { type:'wall', x1:3, y1:-14.25, x2:0.75, y2:-16.25 },
+    { type:'wall', x1:0.75, y1:-16.25, x2:0.25, y2:-16.5 },
+    { type:'wall', x1:0.25, y1:-16.5, x2:0, y2:-16.5 },
+  ],
 };
 
 /* ============================= component rendering ============================= */
