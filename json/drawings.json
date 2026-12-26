@@ -250,7 +250,7 @@
       "id": "courier",
       "file": "tc3/courier.tc3",
       "title": "Ship: Scout-Courier",
-      "description": "100-ton Scout-Courier deck plan reference image."
+      "description": "100-ton Scout-Courier deck plan with the traced hull outline, mirrored symmetric about its centreline."
     },
     {
       "id": "cargo-shuttle",
