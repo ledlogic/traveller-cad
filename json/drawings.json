@@ -257,6 +257,12 @@
       "file": "tc3/cargo-shuttle.tc3",
       "title": "Ship: Cargo Shuttle",
       "description": "Small Craft Catalogue p.17 cargo shuttle deck plan with the traced, symmetric hull outline."
+    },
+    {
+      "id": "fat-trader",
+      "file": "tc3/fat-trader.tc3",
+      "title": "Ship: Fat Trader",
+      "description": "Type R Subsidised Merchant (fat trader), 400 tons. Core Rulebook 2022 deck plan with the traced main-deck hull, mirrored symmetric."
     }
   ]
 }
