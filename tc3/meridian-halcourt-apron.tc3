@@ -86,6 +86,7 @@ label 51, -19.55, 69, -17.45, Local
 
 # -- OPEN GROUND outside the dome, east side
 label 90, 34.9, 134, 38.1, Open ground, outside the dome
+rect 88, -34, 136, 34, nowall
 place ship_fat_trader, 112, 0, 1, 0
 label 105.5, 4.8, 118.5, 7.2, Pale Meridian
 label 105.5, 1.95, 118.5, 4.05, SC-1834-5509

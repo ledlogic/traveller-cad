@@ -209,6 +209,7 @@ Saved files and `json/` drawing files share the same format:
 
 | Version | Date | Changes |
 |---|---|---|
+| v1.84 | 2026-12-26 | Halcourt apron: unwalled open-ground pad (`rect 88, -34, 136, 34, nowall`) under Pale Meridian, so the fat trader sits on paper and shows in the dark editor view, not only in exported PNGs |
 | v1.83 | 2026-12-26 | Halcourt apron: berth 7, Last Honest Debt, is now drawn as a far trader (`ship_far_trader`), matching the Chapter 6 apron table |
 | v1.82 | 2026-12-26 | New `ship_fat_trader` component (Type R, 44.0 x 63.25 m, from the fat-trader hull). Halcourt apron: Pale Meridian moved off berths 10 and 11 to open ground outside the dome, east of the shipyard, nose north; berths 10 and 11 now empty; world widened to x = 140; legend updated |
 | v1.81 | 2026-12-26 | New `fat-trader` drawing (Ship: Fat Trader): the Core Rulebook 2022 Type R Subsidised Merchant deck plan at true scale (grid measured at 59.06 px per 1.5 m square, image placed so its squares land on the 1.5 m grid), with the main-deck hull traced, snapped to 0.25 m and mirrored about x = 25.5 into a closed 46-wall loop, 44.0 x 63.25 m |
